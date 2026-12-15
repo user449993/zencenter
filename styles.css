@@ -350,3 +350,106 @@ h1 {
   .sound-layer { min-height: 4rem; }
   #mix-status { flex-basis: 5rem; }
 }
+
+.draw {
+  max-width: 61rem;
+  padding: clamp(1rem, 3.2vw, 2.5rem);
+}
+
+.draw-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem .75rem;
+  margin-bottom: .65rem;
+}
+
+.draw h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
+
+.draw .description {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.draw-controls {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  align-items: center;
+}
+
+.draw-controls input { accent-color: var(--apricot); }
+
+.draw-paper {
+  position: relative;
+  overflow: clip;
+  border-radius: .5rem;
+  background: radial-gradient(ellipse at 50% 45%, #203945, #101c25 76%);
+}
+
+.draw-paper.mirrored::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px dashed #adc7cd38;
+  pointer-events: none;
+}
+
+#paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#paper:focus-visible,
+#paper.keyboard-drawing:focus {
+  outline: 3px solid var(--apricot);
+  outline-offset: -4px;
+}
+
+.drawing-point {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--apricot);
+  border-radius: 50%;
+  background: var(--deep-slate);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#paper:focus-visible + .drawing-point,
+#paper.keyboard-drawing:focus + .drawing-point { display: block; }
+
+.drawing-point.marking { background: var(--apricot); }
+
+.draw-help,
+.drawing-status {
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.draw-help { margin: 0 0 .85rem; color: var(--faint); }
+.drawing-status { margin: 0; color: var(--apricot); }
+.drawing-status:not(:empty) { margin-top: .55rem; }
+
+@media (max-width: 46rem) {
+  .draw-heading { grid-template-columns: 1fr; }
+  .draw-controls { grid-area: auto; }
+  .draw-heading .button { padding-inline: .85rem; }
+}
+
+@media (max-width: 24rem) {
+  .site-header nav { gap: 0; }
+  .site-header nav a { padding-inline: .35rem; }
+  .wordmark { gap: .4rem; font-size: 1rem; }
+  .wordmark .mark { flex: none; }
+}

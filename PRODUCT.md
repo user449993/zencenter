@@ -16,7 +16,7 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe offers a one-minute guided session. Listen blends three ambient sounds. Draw is planned.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe offers a one-minute guided session. Listen blends three ambient sounds. Draw turns gestures into layered ribbons of color.
 
 ## Capabilities and Constraints
 
