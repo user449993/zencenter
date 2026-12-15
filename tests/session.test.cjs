@@ -8,13 +8,16 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
   let now = 0;
   let nextFrame;
   const elements = new Map(
-    [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#home"].map(selector => [
+    [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#home", "#customize", "#settings", "#cancel", "#apply"].map(selector => [
       selector, {
         style: { setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; } },
-        addEventListener(_type, callback) { this.click = callback; },
+        addEventListener(type, callback) { this[type] = callback; },
       },
     ]),
   );
+  const sliders = [2, 3, 1, 4, 2].map(value => ({ value, previousElementSibling: {} }));
+  const settings = elements.get("#settings");
+  settings.querySelectorAll = selector => selector === "input" ? sliders : [];
   const windowListeners = new Map();
   runInNewContext(readFileSync(path.join(__dirname, "../breathe/session.js"), "utf8"), {
     document: { querySelector: selector => elements.get(selector) },
@@ -73,4 +76,20 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
   advance(60_000);
   assert.equal(cue(), "Ready when you are");
   assert.equal(remaining(), "1:00");
+
+  settings.submit();
+  assert.equal(remaining(), "2:00");
+  toggle();
+  advance(3000);
+  assert.equal(cue(), "Hold");
+  assert.equal(scale(), 1);
+  advance(1000);
+  assert.equal(cue(), "Breathe out");
+  advance(4000);
+  assert.equal(cue(), "Hold");
+  assert.equal(scale(), .6);
+  advance(2000);
+  assert.equal(cue(), "Breathe in");
+  advance(110_000);
+  assert.equal(cue(), "Session complete");
 });

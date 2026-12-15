@@ -4,7 +4,7 @@ Zen Center uses a full-bleed lake print with warm paper, pine green ink and a ve
 
 Activity pages use the full viewport with the landscape shaded pine green behind light controls. The introduction disappears during a breathing session to leave the center of the screen for the cue.
 
-An apricot circle expands and contracts around the breathing cue and timer with each five-second phase. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the pine green surface and the page frame.
+An apricot circle expands and contracts around the breathing cue and timer with each inhale and exhale, staying still during holds. The default is one minute with five seconds in and five seconds out. A gear at the upper right of the guide opens the settings dialog before starting or while paused. Applying changes while paused restarts the exercise. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the pine green surface and the page frame.
 
 Listen pairs nine illustrated sound layers with four presets. Each woodblock-style print is a toggle. A checkmark and apricot outline identify selected sounds. Volume sliders enable their layer when adjusted. On phones the playback controls stay above the two-column gallery.
 

@@ -6,8 +6,14 @@ const toggle = document.querySelector("#toggle");
 const end = document.querySelector("#end");
 const home = document.querySelector("#home");
 
-const duration = 60_000;
-const phaseLength = 5_000;
+const customize = document.querySelector("#customize");
+const settings = document.querySelector("#settings");
+const sliders = Array.from(settings.querySelectorAll("input"));
+const presets = settings.querySelectorAll("[data-times]");
+const cues = ["Breathe in", "Hold", "Breathe out", "Hold"];
+let duration = 60_000;
+let phases = [5000, 0, 5000, 0];
+let cycleLength = 10_000;
 
 let state = "ready";
 let elapsed = 0;
@@ -30,6 +36,7 @@ function showState(nextState, message) {
   }[state];
   end.hidden = !active;
   home.hidden = active;
+  customize.hidden = state === "running";
 
   if ((!active && endHadFocus) || (active && homeHadFocus)) toggle.focus();
 }
@@ -53,16 +60,20 @@ function update(now) {
   showRemaining(Math.ceil((duration - elapsed) / 1000));
 
   if (elapsed === duration) {
-    stop("complete", "One minute complete");
+    stop("complete", duration === 60_000 ? "One minute complete" : "Session complete");
     return;
   }
 
-  const cycle = elapsed / phaseLength;
-  const phase = cycle % 2 < 1 ? "Breathe in" : "Breathe out";
-  if (cue.textContent !== phase) cue.textContent = phase;
+  let offset = elapsed % cycleLength;
+  let index = 0;
+  while (offset >= phases[index]) {
+    offset -= phases[index++];
+  }
+  if (cue.textContent !== cues[index]) cue.textContent = cues[index];
 
-  const stretch = (1 - Math.cos(cycle * Math.PI)) / 2;
-  art.style.setProperty("--breath", .6 + .4 * stretch);
+  const progress = offset / phases[index];
+  const stretch = [progress, 1, 1 - progress, 0][index];
+  art.style.setProperty("--breath", .6 + .2 * (1 - Math.cos(stretch * Math.PI)));
 }
 
 function tick(now) {
@@ -92,7 +103,48 @@ end.addEventListener("click", () => stop("ended", "Session ended"));
 
 window.addEventListener("pagehide", () => {
   stop("ready", "Ready when you are");
-  showRemaining(60);
+  showRemaining(duration / 1000);
+});
+
+function showSettings() {
+  sliders.forEach((slider, index) => {
+    const unit = index === 0 ? "min" : "sec";
+    slider.previousElementSibling.textContent = slider.value === "0" ? "Off" : `${slider.value} ${unit}`;
+  });
+  const rhythm = sliders.slice(1).map(slider => slider.value).join(",");
+  for (const preset of presets) {
+    preset.setAttribute("aria-pressed", String(preset.dataset.times === rhythm));
+  }
+}
+
+customize.addEventListener("click", () => {
+  sliders[0].value = duration / 60_000;
+  phases.forEach((ms, index) => { sliders[index + 1].value = ms / 1000; });
+  document.querySelector("#apply").textContent = state === "paused" ? "Apply & restart" : "Apply";
+  showSettings();
+  settings.showModal();
+});
+
+settings.addEventListener("input", showSettings);
+for (const preset of presets) {
+  preset.addEventListener("click", () => {
+    preset.dataset.times.split(",").forEach((value, i) => { sliders[i + 1].value = value; });
+    showSettings();
+  });
+}
+
+document.querySelector("#cancel").addEventListener("click", () => settings.close());
+settings.addEventListener("close", () => {
+  if (state === "running") toggle.focus();
+});
+settings.addEventListener("submit", () => {
+  duration = sliders[0].value * 60_000;
+  phases = sliders.slice(1).map(slider => slider.value * 1000);
+  cycleLength = phases.reduce((total, ms) => total + ms, 0);
+  const restart = state === "paused";
+  stop("ready", "Ready when you are");
+  showRemaining(duration / 1000);
+  if (restart) start();
 });
 
 session.hidden = false;
