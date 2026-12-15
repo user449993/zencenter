@@ -3,61 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Blend three quiet ambient sounds in the Zen Center mixer.">
-  <meta name="theme-color" content="#e9ebea">
+  <meta name="description" content="Blend nine illustrated ambient sounds in the Zen Center mixer.">
+  <meta name="theme-color" content="#103330">
   <title>Listen · Zen Center</title>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../horizon.js" defer></script>
   <script src="./mixer.js" defer></script>
 </head>
 <body>
   <header class="site-header frame">
     <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
     <nav aria-label="Activities">
-      <a href="../breathe/">Breathe</a>
-      <a href="./" aria-current="page">Listen</a>
-      <a href="../draw/">Draw</a>
+      <a class="breathe-link" href="../breathe/">Breathe</a>
+      <a class="listen-link" href="./" aria-current="page">Listen</a>
+      <a class="draw-link" href="../draw/">Draw</a>
     </nav>
   </header>
 
   <main class="frame scene listen">
-    <div class="scene-copy">
+    <div class="mix-intro">
       <h1>Listen.</h1>
-      <p class="description">Blend rain, wind in the trees, and distant thunder.</p>
-      <div class="listen-art" aria-hidden="true">
-        <canvas class="horizon" width="1000" height="680"></canvas>
-      </div>
-      <noscript><p class="description">The sound mixer needs JavaScript.</p></noscript>
+      <p class="description">Layer sounds to build your own mix, or play one of ours.</p>
+      <noscript>The sound mixer needs JavaScript.</noscript>
     </div>
-
     <section class="mixer" aria-label="Ambient sound mixer" hidden>
+      <div class="mix-controls">
+        <button class="button primary" id="mix-toggle" type="button">Start mix</button>
+        <button id="clear" type="button">Clear all</button>
+        <p id="mix-status" role="status" aria-atomic="true">3 sounds selected</p>
+      </div>
+      <div class="presets">
+        <h2>Soundscapes</h2>
+        <button type="button" data-mix="rain-light:34 wind:25 thunder:22">Summer storm</button>
+        <button type="button" data-mix="birds:28 river:40 wind:16">Forest morning</button>
+        <button type="button" data-mix="ocean:45 fire:30 crickets:15">Coastal campfire</button>
+        <button type="button" data-mix="bell:22 wind:24 crickets:18">Temple at dusk</button>
+      </div>
       <ul class="sound-layers" aria-label="Sound layers">
         <li class="sound-layer" data-sound="rain-light">
-          <label class="layer-toggle"><input type="checkbox" checked> Rain</label>
+          <label>
+            <img src="../assets/rain-light.webp" alt="">
+            <input type="checkbox" checked> Rain
+          </label>
           <div class="layer-level">
             <input type="range" min="0" max="100" value="34" aria-label="Rain volume">
             <output aria-hidden="true">34%</output>
           </div>
         </li>
         <li class="sound-layer" data-sound="wind">
-          <label class="layer-toggle"><input type="checkbox" checked> Soft wind</label>
+          <label>
+            <img src="../assets/wind.webp" alt="">
+            <input type="checkbox" checked> Soft wind
+          </label>
           <div class="layer-level">
             <input type="range" min="0" max="100" value="25" aria-label="Soft wind volume">
             <output aria-hidden="true">25%</output>
           </div>
         </li>
         <li class="sound-layer" data-sound="thunder">
-          <label class="layer-toggle"><input type="checkbox" checked> Distant thunder</label>
+          <label>
+            <img src="../assets/thunder.webp" alt="">
+            <input type="checkbox" checked> Thunder
+          </label>
           <div class="layer-level">
-            <input type="range" min="0" max="100" value="22" aria-label="Distant thunder volume">
+            <input type="range" min="0" max="100" value="22" aria-label="Thunder volume">
+            <output aria-hidden="true">22%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="ocean">
+          <label>
+            <img src="../assets/ocean.webp" alt="">
+            <input type="checkbox"> Ocean
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="40" aria-label="Ocean volume">
+            <output aria-hidden="true">40%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="birds">
+          <label>
+            <img src="../assets/birds.webp" alt="">
+            <input type="checkbox"> Birdsong
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="28" aria-label="Birdsong volume">
+            <output aria-hidden="true">28%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="fire">
+          <label>
+            <img src="../assets/fire.webp" alt="">
+            <input type="checkbox"> Campfire
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="30" aria-label="Campfire volume">
+            <output aria-hidden="true">30%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="river">
+          <label>
+            <img src="../assets/river.webp" alt="">
+            <input type="checkbox"> River
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="40" aria-label="River volume">
+            <output aria-hidden="true">40%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="crickets">
+          <label>
+            <img src="../assets/crickets.webp" alt="">
+            <input type="checkbox"> Crickets
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="18" aria-label="Crickets volume">
+            <output aria-hidden="true">18%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="bell">
+          <label>
+            <img src="../assets/bell.webp" alt="">
+            <input type="checkbox"> Temple gong
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="22" aria-label="Temple gong volume">
             <output aria-hidden="true">22%</output>
           </div>
         </li>
       </ul>
-      <div class="mix-controls">
-        <button class="button primary" id="mix-toggle" type="button">Start mix</button>
-        <p id="mix-status" role="status" aria-atomic="true">Sound is off.</p>
-      </div>
     </section>
   </main>
 </body>

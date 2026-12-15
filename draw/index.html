@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Take a quiet drawing break with flowing ribbons of color.">
-  <meta name="theme-color" content="#e9ebea">
+  <meta name="theme-color" content="#103330">
   <title>Draw · Zen Center</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="./drawing.js" defer></script>
@@ -13,31 +13,55 @@
   <header class="site-header frame">
     <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
     <nav aria-label="Activities">
-      <a href="../breathe/">Breathe</a>
-      <a href="../listen/">Listen</a>
-      <a href="./" aria-current="page">Draw</a>
+      <a class="breathe-link" href="../breathe/">Breathe</a>
+      <a class="listen-link" href="../listen/">Listen</a>
+      <a class="draw-link" href="./" aria-current="page">Draw</a>
     </nav>
   </header>
 
   <main class="frame scene draw">
     <div class="draw-heading">
       <h1>Draw.</h1>
-      <p class="description">Drag to weave ribbons of light.</p>
+      <p class="description">Drag to weave your own ribbons of light.</p>
       <div class="draw-controls" hidden>
+        <fieldset>
+          <legend>Color</legend>
+          <div class="swatches">
+            <input type="radio" name="ink" aria-label="Lagoon" value="#50e5cc" style="--ink-color: #50e5cc" checked>
+            <input type="radio" name="ink" aria-label="Sky" value="#50baff" style="--ink-color: #50baff">
+            <input type="radio" name="ink" aria-label="Lilac" value="#b08aff" style="--ink-color: #b08aff">
+            <input type="radio" name="ink" aria-label="Rose" value="#ff759f" style="--ink-color: #ff759f">
+            <input type="radio" name="ink" aria-label="Apricot" value="#ffac75" style="--ink-color: #ffac75">
+            <input type="radio" name="ink" aria-label="Gold" value="#ffdf77" style="--ink-color: #ffdf77">
+          </div>
+        </fieldset>
+        <label class="rotation">Symmetry
+          <select id="rotation">
+            <option value="1">No rotation</option>
+            <option value="2">2-fold</option>
+            <option value="3">3-fold</option>
+            <option value="4">4-fold</option>
+            <option value="6">6-fold</option>
+          </select>
+        </label>
         <label class="layer-toggle"><input type="checkbox" id="mirror-drawing" checked> Mirror</label>
-        <button class="button secondary" type="button" id="clear-drawing">Clear canvas</button>
+        <div class="draw-actions">
+          <button class="button secondary" type="button" id="undo" disabled>Undo</button>
+          <button class="button secondary" type="button" id="clear-drawing">Clear canvas</button>
+          <button class="button primary" type="button" id="save" disabled>Save image</button>
+        </div>
       </div>
     </div>
     <noscript><p class="description">The drawing canvas needs JavaScript.</p></noscript>
     <div id="drawing-tool" hidden>
-      <p class="draw-help" id="drawing-keys">Arrow keys move the point. Space starts or stops marking.</p>
-      <div class="draw-paper mirrored">
+      <div class="draw-paper mirrored preview">
         <canvas id="paper" width="1440" height="960" tabindex="0" role="application"
           aria-label="Drawing canvas" aria-describedby="drawing-keys">
           This browser doesn’t support the drawing canvas.
         </canvas>
         <span class="drawing-point" aria-hidden="true"></span>
       </div>
+      <p class="draw-help" id="drawing-keys">Arrow keys move the point. Space starts or stops marking.</p>
       <p class="drawing-status" role="status" aria-atomic="true"></p>
     </div>
   </main>

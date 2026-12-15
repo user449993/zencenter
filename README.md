@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend three quiet sounds, or draw flowing ribbons.
+A quiet place to take a short break. Breathe for a minute, blend nine quiet sounds, or draw flowing ribbons.
 
 From the repo root, start a local static server.
 

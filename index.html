@@ -3,27 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take a quiet minute to unwind with a guided breathing break.">
-  <meta name="theme-color" content="#e9ebea">
+  <meta name="description" content="Unwind with a minute of guided breathing, a mix of ambient sounds, or a quiet drawing break.">
+  <meta name="theme-color" content="#f8edd8">
   <title>Zen Center</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./horizon.js" defer></script>
 </head>
 <body>
   <header class="site-header frame">
     <a class="wordmark" href="./"><span class="mark" aria-hidden="true"></span>Zen Center</a>
-    <nav aria-label="Activities"><a href="./breathe/">Breathe</a> <a href="./listen/">Listen</a> <a href="./draw/">Draw</a></nav>
+    <nav aria-label="Activities"><a class="breathe-link" href="./breathe/">Breathe</a> <a class="listen-link" href="./listen/">Listen</a> <a class="draw-link" href="./draw/">Draw</a></nav>
   </header>
 
-  <main class="frame scene home">
+  <main class="frame home">
     <div class="scene-copy">
-      <h1>A quiet minute.</h1>
-      <p class="description">Take a short break and follow a simple breathing rhythm at your own pace.</p>
+      <h1>A quiet <em>minute.</em></h1>
+      <p class="description">Take a short break and follow a gentle breathing rhythm at your own pace.</p>
       <a class="button primary" href="./breathe/#start">Start breathing <span class="arrow" aria-hidden="true"></span></a>
       <p class="session-note"><span class="clock" aria-hidden="true"></span> 1 minute <span aria-hidden="true">·</span> Silent</p>
-    </div>
-    <div class="scene-art" aria-hidden="true">
-      <canvas class="horizon" width="1000" height="680"></canvas>
     </div>
   </main>
 </body>

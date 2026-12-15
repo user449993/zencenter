@@ -1,91 +1,115 @@
 const paper = document.querySelector("#paper");
+document.querySelector("#drawing-tool").hidden = false;
+// Fit the initial viewport once so resizing never clears a drawing.
+if (window.innerWidth <= 736 && window.innerHeight > window.innerWidth) {
+  paper.width = paper.height;
+} else if (window.innerWidth > 992) {
+  const ratio = paper.getBoundingClientRect().width / (window.innerHeight * .76);
+  paper.width = Math.round(paper.height * Math.max(1.25, Math.min(3, ratio)));
+}
 const context = paper.getContext("2d");
 const cursor = document.querySelector(".drawing-point");
 const status = document.querySelector(".drawing-status");
 const clear = document.querySelector("#clear-drawing");
 const mirror = document.querySelector("#mirror-drawing");
 const surface = document.querySelector(".draw-paper");
-const spacing = 7;
-const colors = ["109, 188, 194", "147, 204, 207", "222, 223, 204", "243, 181, 148"];
-const fibers = Array.from({ length: 28 }, (_, index) => {
-  const ratio = index / 27;
-  const color = colors[Math.floor(index / 7)];
-  return {
-    spread: ratio * 2 - 1,
-    ink: `rgba(${color}, ${index % 7 === 0 ? .43 : .23})`,
-    haze: `rgba(${color}, .055)`,
-    edge: index % 7 === 0,
-    previous: null,
-  };
+const rotation = document.querySelector("#rotation");
+const undo = document.querySelector("#undo");
+const save = document.querySelector("#save");
+const spacing = 6;
+const fibers = Array.from({ length: 36 }, (_, index) => {
+  const t = index / 35;
+  return { t, spring: .025 + .27 * t ** 2, drag: .87 - .21 * t };
 });
-
+const snapshots = [];
+const center = { x: paper.width / 2, y: paper.height / 2 };
 context.lineCap = "round";
+context.globalCompositeOperation = "lighter";
 
 let pointerId = null;
 let marking = false;
-let point = { x: paper.width / 2, y: paper.height / 2 };
+let point = center;
 let gap = spacing;
-let distanceAlongStroke = 0;
-let strokeCount = 0;
-let normal;
+let phase = 0;
+let ink;
+let axes;
+let signs;
+let notice;
+let tail;
 
 function connect(from, to) {
-  context.moveTo(from.x, from.y);
-  context.lineTo(to.x, to.y);
-  if (mirror.checked) {
-    context.moveTo(paper.width - from.x, from.y);
-    context.lineTo(paper.width - to.x, to.y);
+  for (const { cos, sin } of axes) {
+    for (const sign of signs) {
+      const x = (from.x - center.x) * sign;
+      const y = from.y - center.y;
+      const dx = (to.x - from.x) * sign;
+      const dy = to.y - from.y;
+      const px = center.x + x * cos - y * sin;
+      const py = center.y + y * cos + x * sin;
+      context.moveTo(px, py);
+      context.lineTo(px + dx * cos - dy * sin, py + dy * cos + dx * sin);
+    }
   }
 }
 
 function weave(x, y, direction) {
-  if (normal) {
-    normal.x += (direction.x - normal.x) * .28;
-    normal.y += (direction.y - normal.y) * .28;
-  } else {
-    normal = { ...direction };
-  }
-
-  // Phase shifts open and fold the ribbon as it moves along the visitor’s path.
-  const phase = distanceAlongStroke / 62 + strokeCount * 1.9;
-  const width = Math.min(1, distanceAlongStroke / 115) * (49 + 21 * Math.cos(phase * .64));
-
+  phase += .065;
   for (const fiber of fibers) {
-    const fold = phase + fiber.spread * 1.8;
-    const across = width * (fiber.spread * .78 + Math.sin(fold) * .68);
-    const along = width * Math.cos(fold) * fiber.spread * .45;
-    const next = {
-      x: x + normal.x * across + normal.y * along,
-      y: y + normal.y * across - normal.x * along,
-    };
-
+    const { t, spring, drag } = fiber;
+    const spread = Math.sin(t * Math.PI) * (26 * Math.sin(phase + t * 5) + 32 * Math.cos(phase * .37));
+    fiber.vx = (fiber.vx + (x + direction.x * spread - fiber.x) * spring) * drag;
+    fiber.vy = (fiber.vy + (y + direction.y * spread - fiber.y) * spring) * drag;
+    const next = { x: fiber.x + fiber.vx, y: fiber.y + fiber.vy };
     context.beginPath();
-    connect(fiber.previous ?? next, next);
-    if (fiber.edge) {
-      context.lineWidth = 12;
-      context.strokeStyle = fiber.haze;
+    connect(fiber, next);
+    if (t === 1 || t === 0) {
+      context.lineWidth = 11;
+      context.strokeStyle = ink + "08";
       context.stroke();
     }
-    context.lineWidth = fiber.edge ? 2 : 1.15;
-    context.strokeStyle = fiber.ink;
+    context.lineWidth = t === 1 ? 1.8 : 1;
+    context.strokeStyle = ink + (t === 1 ? "74" : "29");
     context.stroke();
-    fiber.previous = next;
+    fiber.x = next.x;
+    fiber.y = next.y;
   }
+}
 
-  distanceAlongStroke += spacing;
+function finishStroke() {
+  const end = point;
+  let frames = 0;
+  function settle() {
+    weave(end.x, end.y, { x: 0, y: 0 });
+    if (++frames < 20) tail = requestAnimationFrame(settle);
+  }
+  tail = requestAnimationFrame(settle);
+}
+
+function remember() {
+  cancelAnimationFrame(tail);
+  snapshots.push(save.disabled ? null : context.getImageData(0, 0, paper.width, paper.height));
+  if (snapshots.length > 5) snapshots.shift();
+  undo.disabled = false;
 }
 
 function beginStroke() {
+  remember();
+  surface.classList.remove("preview");
+  save.disabled = false;
+  if (!marking) setMarking(false, "");
+  ink = document.querySelector('input[name="ink"]:checked').value;
+  signs = mirror.checked ? [1, -1] : [1];
+  axes = Array.from({ length: Number(rotation.value) }, (_, index) => {
+    const angle = 2 * Math.PI * index / rotation.value;
+    return { cos: Math.cos(angle), sin: Math.sin(angle) };
+  });
   gap = spacing;
-  distanceAlongStroke = 0;
-  normal = null;
-  strokeCount += 1;
-  for (const fiber of fibers) fiber.previous = null;
-
+  phase = 0;
+  for (const fiber of fibers) Object.assign(fiber, point, { vx: 0, vy: 0 });
   context.beginPath();
   connect(point, point);
   context.lineWidth = 4;
-  context.strokeStyle = "rgba(243, 181, 148, .65)";
+  context.strokeStyle = ink;
   context.stroke();
 }
 
@@ -115,7 +139,9 @@ function movePoint(x, y, draw) {
 function setMarking(active, message) {
   marking = active;
   cursor.classList.toggle("marking", active);
+  clearTimeout(notice);
   status.textContent = message;
+  if (!active && message) notice = setTimeout(() => { status.textContent = ""; }, 1000);
 }
 
 function movePointer(event, draw) {
@@ -142,6 +168,7 @@ paper.addEventListener("pointermove", event => {
 paper.addEventListener("pointerup", event => {
   if (event.pointerId !== pointerId) return;
   movePointer(event, true);
+  finishStroke();
   pointerId = null;
 });
 
@@ -172,6 +199,7 @@ paper.addEventListener("keydown", event => {
   } else if (!event.repeat) {
     setMarking(!marking, marking ? "Marking stopped." : "Marking on.");
     if (marking) beginStroke();
+    else finishStroke();
   }
 });
 
@@ -180,14 +208,42 @@ paper.addEventListener("blur", () => {
   if (marking) setMarking(false, "Marking stopped.");
 });
 
-clear.addEventListener("click", () => {
+function resetDrawing(message) {
+  cancelAnimationFrame(tail);
   pointerId = null;
-  strokeCount = 0;
+  surface.classList.remove("preview");
   context.clearRect(0, 0, paper.width, paper.height);
-  movePoint(paper.width / 2, paper.height / 2, false);
-  setMarking(false, "Canvas cleared.");
+  movePoint(center.x, center.y, false);
+  setMarking(false, message);
+}
+
+clear.addEventListener("click", () => {
+  if (!save.disabled) remember();
+  resetDrawing("Canvas cleared.");
+  save.disabled = true;
+});
+
+undo.addEventListener("click", () => {
+  const previous = snapshots.pop();
+  resetDrawing("Undone.");
+  if (previous) context.putImageData(previous, 0, 0);
+  save.disabled = !previous;
+  undo.disabled = snapshots.length === 0;
+});
+
+save.addEventListener("click", () => {
+  const image = document.createElement("canvas");
+  image.width = paper.width;
+  image.height = paper.height;
+  const output = image.getContext("2d");
+  output.fillStyle = "#061318";
+  output.fillRect(0, 0, image.width, image.height);
+  output.drawImage(paper, 0, 0);
+  const link = document.createElement("a");
+  link.download = "zen-center.png";
+  link.href = image.toDataURL();
+  link.click();
 });
 
 mirror.addEventListener("change", () => surface.classList.toggle("mirrored", mirror.checked));
-document.querySelector("#drawing-tool").hidden = false;
 document.querySelector(".draw-controls").hidden = false;

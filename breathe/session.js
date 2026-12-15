@@ -45,7 +45,6 @@ function stop(nextState, message) {
   cancelAnimationFrame(frame);
   elapsed = 0;
   art.style.removeProperty("--breath");
-  art.style.removeProperty("--breath-height");
   showState(nextState, message);
 }
 
@@ -63,8 +62,7 @@ function update(now) {
   if (cue.textContent !== phase) cue.textContent = phase;
 
   const stretch = (1 - Math.cos(cycle * Math.PI)) / 2;
-  art.style.setProperty("--breath", .83 + .17 * stretch);
-  art.style.setProperty("--breath-height", .82 + .18 * stretch);
+  art.style.setProperty("--breath", .6 + .4 * stretch);
 }
 
 function tick(now) {

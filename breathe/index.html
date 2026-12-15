@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An easy, silent one-minute guided breathing session from Zen Center.">
-  <meta name="theme-color" content="#e9ebea">
+  <meta name="theme-color" content="#103330">
   <title>Breathe · Zen Center</title>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../horizon.js" defer></script>
   <script src="./session.js" defer></script>
 </head>
 <body>
   <header class="site-header frame">
     <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
-    <nav aria-label="Activities"><a href="./" aria-current="page">Breathe</a> <a href="../listen/">Listen</a> <a href="../draw/">Draw</a></nav>
+    <nav aria-label="Activities"><a class="breathe-link" href="./" aria-current="page">Breathe</a> <a class="listen-link" href="../listen/">Listen</a> <a class="draw-link" href="../draw/">Draw</a></nav>
   </header>
 
   <main class="frame scene activity">
@@ -23,10 +22,7 @@
       <noscript><p class="description">The guided session needs JavaScript.</p></noscript>
     </div>
     <div class="session" hidden>
-      <div class="session-art" aria-hidden="true">
-        <canvas class="horizon" width="1000" height="680"></canvas>
-      </div>
-      <div class="session-readout">
+      <div class="session-art">
         <p id="cue" role="status" aria-atomic="true">Ready when you are</p>
         <p id="remaining" role="timer" aria-label="Time remaining">1:00</p>
       </div>

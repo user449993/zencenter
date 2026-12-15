@@ -10,7 +10,7 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
   const elements = new Map(
     [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#home"].map(selector => [
       selector, {
-        style: { setProperty() {}, removeProperty() {} },
+        style: { setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; } },
         addEventListener(_type, callback) { this.click = callback; },
       },
     ]),
@@ -25,6 +25,8 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
     cancelAnimationFrame: () => { nextFrame = undefined; },
   });
 
+  const style = elements.get(".session-art").style;
+  const scale = () => style["--breath"];
   const cue = () => elements.get("#cue").textContent;
   const remaining = () => elements.get("#remaining").textContent;
   const toggle = () => elements.get("#toggle").click();
@@ -36,24 +38,29 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
   toggle();
   assert.equal(cue(), "Breathe in");
   assert.equal(remaining(), "1:00");
+  assert.equal(scale(), .6);
   advance(5000);
+  assert.equal(scale(), 1);
   assert.equal(cue(), "Breathe out");
   assert.equal(remaining(), "0:55");
   toggle();
   advance(10_000);
   assert.equal(cue(), "Paused");
+  assert.equal(scale(), 1);
   assert.equal(remaining(), "0:55");
 
   toggle();
   assert.equal(cue(), "Breathe out");
   advance(5000);
   assert.equal(cue(), "Breathe in");
+  assert.equal(scale(), .6);
   advance(49_999);
   assert.equal(cue(), "Breathe out");
   assert.equal(remaining(), "0:01");
   advance(1);
   assert.equal(cue(), "One minute complete");
   assert.equal(remaining(), "0:00");
+  assert.equal(scale(), undefined);
 
   toggle();
   assert.equal(remaining(), "1:00");

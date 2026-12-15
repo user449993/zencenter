@@ -7,6 +7,7 @@ const { runInNewContext } = require("node:vm");
 test("the paper only marks during an active stroke and clear resets the keyboard point", () => {
   const handlers = {};
   const marks = [];
+  let timeout;
   let pathPoints = [];
   const paper = {
     width: 1440,
@@ -16,6 +17,8 @@ test("the paper only marks during an active stroke and clear resets the keyboard
       moveTo: (x, y) => pathPoints.push([x, y]),
       lineTo: (x, y) => pathPoints.push([x, y]),
       stroke: () => marks.push(pathPoints),
+      getImageData: () => marks.slice(),
+      putImageData: image => marks.push(...image),
       clearRect: () => { marks.length = 0; },
     }),
     getBoundingClientRect: () => ({ left: 10, top: 20, width: 360, height: 240 }),
@@ -27,16 +30,24 @@ test("the paper only marks during an active stroke and clear resets the keyboard
   const status = {};
   const elements = {
     "#paper": paper,
+    "#rotation": { value: "1" },
+    'input[name="ink"]:checked': { value: "#50e5cc" },
+    "#undo": { addEventListener: (_, callback) => { handlers.undo = callback; } },
+    "#save": { disabled: true, addEventListener() {} },
     ".drawing-point": cursor,
     ".drawing-status": status,
     "#clear-drawing": { addEventListener: (_type, callback) => { handlers.clear = callback; } },
     "#mirror-drawing": { checked: true, addEventListener: (_type, callback) => { handlers.mirror = callback; } },
     ".draw-controls": {},
-    ".draw-paper": { classList: { toggle() {} } },
+    ".draw-paper": { classList: { remove() {}, toggle() {} } },
     "#drawing-tool": {},
   };
 
   runInNewContext(readFileSync(path.join(__dirname, "../draw/drawing.js"), "utf8"), {
+    setTimeout(callback, delay) { assert.equal(delay, 1000); timeout = callback; },
+    clearTimeout() { timeout = null; },
+    cancelAnimationFrame() {},
+    window: { innerWidth: 800, innerHeight: 600 },
     document: {
       querySelector: key => elements[key],
     },
@@ -79,8 +90,20 @@ test("the paper only marks during an active stroke and clear resets the keyboard
   assert.equal(cursor.style.top, "50%");
   assert.equal(status.textContent, "Canvas cleared.");
 
+  timeout();
+  assert.equal(status.textContent, "");
+  handlers.undo();
+  assert.equal(marks.length, completed);
+  handlers.clear();
+
   elements["#mirror-drawing"].checked = false;
   handlers.mirror();
   pointer("pointerdown", 100);
   assert.deepEqual(marks.at(-1), [[360, 400], [360, 400]]);
+  assert.equal(status.textContent, "");
+  assert.equal(timeout, null);
+  pointer("pointercancel", 100);
+  elements["#rotation"].value = "6";
+  pointer("pointerdown", 100);
+  assert.equal(marks.at(-1).length, 12);
 });

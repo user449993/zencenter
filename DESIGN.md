@@ -1,24 +1,30 @@
 # Zen Center design
 
-Zen Center uses a pale blue-gray frame around a deep slate activity surface. An apricot button marks the primary action, and tinted off-white keeps supporting text legible. The landing page pairs a large system serif headline with an original line drawing of a horizontal wave. Controls and instructions use the system sans serif. On a narrow screen, the drawing sits below the start button.
+Zen Center uses a full-bleed lake print with warm paper, pine green ink and a vermilion sun. Keep the sky clear for the headline and start control. Portrait layouts center the text above the lake. Newsreader sets the wordmark and headings, with italic emphasis on “minute.” Controls and instructions use the system sans serif. The generated landscape, custom SVG marks and licensed fonts are served locally from `assets/`.
 
-The same wave fills the breathing activity and expands and settles with each five-second phase. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the slate and the page frame.
+Activity pages use the full viewport with the landscape shaded pine green behind light controls. The introduction disappears during a breathing session to leave the center of the screen for the cue.
 
-All art and controls are rendered locally. The wave comes from a canvas routine in `horizon.js` shared by Home, Breathe, and Listen.
+An apricot circle expands and contracts around the breathing cue and timer with each five-second phase. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the pine green surface and the page frame.
 
-Listen puts the same slate and apricot palette around a three-row mixer. Selection and volume use native, keyboard-operable controls. The desktop layout pairs the introductory copy and the horizon drawing with the mixer. On small screens the mixer follows the introduction directly so all three layers and the stop button fit together.
+Listen pairs nine illustrated sound layers with four presets. Each woodblock-style print is a toggle. A checkmark and apricot outline identify selected sounds. Volume sliders enable their layer when adjusted. On phones the playback controls stay above the two-column gallery.
 
-Draw uses a dark canvas with apricot and blue-green filaments. An original drawing routine fans strands out from the direction of each gesture and folds them back as the stroke travels. A center guide shows when new strokes will mirror. The canvas keeps its proportions as the viewport changes, and the keyboard cursor fills in when marking is enabled.
+Draw sizes the canvas to the initial screen, then keeps its proportions so resizing preserves existing strokes. Draw opens with a butterfly made using the brush. The first stroke replaces this preview. Spring-driven strands follow each gesture in one of six colors. Mirror reflects across the center line and rotation repeats each stroke around the canvas center. Undo retains up to five changes, including clears. PNG exports include the dark ground and omit guides. The keyboard cursor fills in when marking is enabled.
 
 ## Audio provenance
 
-Listen serves three local MP3 loops adapted from Freesound field recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Listen serves nine local MP3 loops adapted from Freesound field recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | Layer | Recording | Creator |
 | --- | --- | --- |
 | Rain | [Light Rain](https://freesound.org/people/soundrecorder7/sounds/167034/) | soundrecorder7 |
 | Soft wind | [Ambiance_Wind_Forest_Trees_Loop_01.wav](https://freesound.org/people/Nox_Sound/sounds/530908/) | Nox_Sound |
 | Distant thunder | [Distant Thunder Jesolo](https://freesound.org/people/myLoop/sounds/856815/) | myLoop |
+| Ocean | [Freesound 578524](https://freesound.org/people/SamsterBirdies/sounds/578524/) | SamsterBirdies |
+| Birdsong | [Freesound 350456](https://freesound.org/people/tenkism/sounds/350456/) | tenkism |
+| Campfire | [Freesound 453784](https://freesound.org/people/kyles/sounds/453784/) | kyles |
+| River | [Freesound 730154](https://freesound.org/people/bruno.auzet/sounds/730154/) | bruno.auzet |
+| Crickets | [Freesound 522299](https://freesound.org/people/Defelozedd94/sounds/522299/) | Defelozedd94 |
+| Temple gong | [Freesound 803159](https://freesound.org/people/kerozenne/sounds/803159/) | kerozenne |
 
 The local files use excerpts from Freesound’s published MP3 previews. Zen Center crossfades the loop seams, adjusts the levels, and softens the higher frequencies in the thunder layer.
 
