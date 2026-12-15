@@ -1,0 +1,69 @@
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const { test } = require("node:test");
+const { runInNewContext } = require("node:vm");
+
+test("a one-minute session follows the cues, pauses time, and can restart or end", () => {
+  let now = 0;
+  let nextFrame;
+  const elements = new Map(
+    [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#home"].map(selector => [
+      selector, {
+        style: { setProperty() {}, removeProperty() {} },
+        addEventListener(_type, callback) { this.click = callback; },
+      },
+    ]),
+  );
+  const windowListeners = new Map();
+  runInNewContext(readFileSync(path.join(__dirname, "../breathe/session.js"), "utf8"), {
+    document: { querySelector: selector => elements.get(selector) },
+    window: { addEventListener: (type, callback) => windowListeners.set(type, callback) },
+    location: { hash: "" },
+    performance: { now: () => now },
+    requestAnimationFrame: callback => { nextFrame = callback; },
+    cancelAnimationFrame: () => { nextFrame = undefined; },
+  });
+
+  const cue = () => elements.get("#cue").textContent;
+  const remaining = () => elements.get("#remaining").textContent;
+  const toggle = () => elements.get("#toggle").click();
+  const advance = milliseconds => {
+    now += milliseconds;
+    nextFrame?.(now);
+  };
+
+  toggle();
+  assert.equal(cue(), "Breathe in");
+  assert.equal(remaining(), "1:00");
+  advance(5000);
+  assert.equal(cue(), "Breathe out");
+  assert.equal(remaining(), "0:55");
+  toggle();
+  advance(10_000);
+  assert.equal(cue(), "Paused");
+  assert.equal(remaining(), "0:55");
+
+  toggle();
+  assert.equal(cue(), "Breathe out");
+  advance(5000);
+  assert.equal(cue(), "Breathe in");
+  advance(49_999);
+  assert.equal(cue(), "Breathe out");
+  assert.equal(remaining(), "0:01");
+  advance(1);
+  assert.equal(cue(), "One minute complete");
+  assert.equal(remaining(), "0:00");
+
+  toggle();
+  assert.equal(remaining(), "1:00");
+  elements.get("#end").click();
+  advance(60_000);
+  assert.equal(cue(), "Session ended");
+
+  toggle();
+  windowListeners.get("pagehide")();
+  advance(60_000);
+  assert.equal(cue(), "Ready when you are");
+  assert.equal(remaining(), "1:00");
+});

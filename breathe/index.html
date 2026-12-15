@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An easy, silent one-minute guided breathing session from Zen Center.">
+  <meta name="theme-color" content="#e9ebea">
+  <title>Breathe · Zen Center</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../horizon.js" defer></script>
+  <script src="./session.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
+    <nav aria-label="Activities"><a href="./" aria-current="page">Breathe</a></nav>
+  </header>
+
+  <main class="frame scene activity">
+    <div class="scene-copy">
+      <h1>Breathe.</h1>
+      <p class="description">Let your breath follow the rhythm if it feels comfortable. You can stop anytime.</p>
+      <noscript><p class="description">The guided session needs JavaScript.</p></noscript>
+    </div>
+    <div class="session" hidden>
+      <div class="session-art" aria-hidden="true">
+        <canvas class="horizon" width="1000" height="680"></canvas>
+      </div>
+      <div class="session-readout">
+        <p id="cue" role="status" aria-atomic="true">Ready when you are</p>
+        <p id="remaining" role="timer" aria-label="Time remaining">1:00</p>
+      </div>
+      <div class="session-controls">
+        <button class="button primary" id="toggle" type="button">Start breathing</button>
+        <button class="button secondary" id="end" type="button" hidden>End session</button>
+        <a class="button secondary" id="home" href="../">Back home</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
