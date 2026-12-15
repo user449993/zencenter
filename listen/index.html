@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blend three quiet ambient sounds in the Zen Center mixer.">
+  <meta name="theme-color" content="#e9ebea">
+  <title>Listen · Zen Center</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../horizon.js" defer></script>
+  <script src="./mixer.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
+    <nav aria-label="Activities">
+      <a href="../breathe/">Breathe</a>
+      <a href="./" aria-current="page">Listen</a>
+    </nav>
+  </header>
+
+  <main class="frame scene listen">
+    <div class="scene-copy">
+      <h1>Listen.</h1>
+      <p class="description">Blend rain, wind in the trees, and distant thunder.</p>
+      <div class="listen-art" aria-hidden="true">
+        <canvas class="horizon" width="1000" height="680"></canvas>
+      </div>
+      <noscript><p class="description">The sound mixer needs JavaScript.</p></noscript>
+    </div>
+
+    <section class="mixer" aria-label="Ambient sound mixer" hidden>
+      <ul class="sound-layers" aria-label="Sound layers">
+        <li class="sound-layer" data-sound="rain-light">
+          <label class="layer-toggle"><input type="checkbox" checked> Rain</label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="34" aria-label="Rain volume">
+            <output aria-hidden="true">34%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="wind">
+          <label class="layer-toggle"><input type="checkbox" checked> Soft wind</label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="25" aria-label="Soft wind volume">
+            <output aria-hidden="true">25%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="thunder">
+          <label class="layer-toggle"><input type="checkbox" checked> Distant thunder</label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="22" aria-label="Distant thunder volume">
+            <output aria-hidden="true">22%</output>
+          </div>
+        </li>
+      </ul>
+      <div class="mix-controls">
+        <button class="button primary" id="mix-toggle" type="button">Start mix</button>
+        <p id="mix-status" role="status" aria-atomic="true">Sound is off.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

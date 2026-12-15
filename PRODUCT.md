@@ -16,11 +16,11 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. The first release offers a one-minute guided breathing session. Listen and Draw are planned activities.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe offers a one-minute guided session. Listen blends three ambient sounds. Draw is planned.
 
 ## Capabilities and Constraints
 
-Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy, visuals, and sound created for Zen Center. Leave out activities that require third-party permission.
+Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Listen uses recordings released under CC0. Leave out activities that require third-party permission.
 
 ## Accessibility & Inclusion
 
