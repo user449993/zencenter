@@ -36,7 +36,7 @@ function showState(nextState, message) {
   }[state];
   end.hidden = !active;
   home.hidden = active;
-  customize.hidden = state === "running";
+  customize.hidden = active;
 
   if ((!active && endHadFocus) || (active && homeHadFocus)) toggle.focus();
 }
@@ -120,7 +120,6 @@ function showSettings() {
 customize.addEventListener("click", () => {
   sliders[0].value = duration / 60_000;
   phases.forEach((ms, index) => { sliders[index + 1].value = ms / 1000; });
-  document.querySelector("#apply").textContent = state === "paused" ? "Apply & restart" : "Apply";
   showSettings();
   settings.showModal();
 });
@@ -134,21 +133,12 @@ for (const preset of presets) {
 }
 
 document.querySelector("#cancel").addEventListener("click", () => settings.close());
-settings.addEventListener("close", () => {
-  if (state === "running") toggle.focus();
-});
 settings.addEventListener("submit", () => {
   duration = sliders[0].value * 60_000;
   phases = sliders.slice(1).map(slider => slider.value * 1000);
   cycleLength = phases.reduce((total, ms) => total + ms, 0);
-  const restart = state === "paused";
   stop("ready", "Ready when you are");
   showRemaining(duration / 1000);
-  if (restart) start();
 });
 
 session.hidden = false;
-if (location.hash === "#start") {
-  history.replaceState(null, "", location.pathname + location.search);
-  start();
-}

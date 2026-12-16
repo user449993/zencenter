@@ -16,7 +16,7 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends nine ambient sounds in four presets or a custom mix. Draw turns gestures into layered ribbons of color.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color.
 
 ## Capabilities and Constraints
 

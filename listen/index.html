@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Blend nine illustrated ambient sounds in the Zen Center mixer.">
+  <meta name="description" content="Blend twelve illustrated ambient sounds in the Zen Center mixer.">
   <meta name="theme-color" content="#103330">
   <title>Listen · Zen Center</title>
   <link rel="stylesheet" href="../styles.css">
@@ -33,6 +33,8 @@
       </div>
       <div class="presets">
         <h2>Soundscapes</h2>
+        <button type="button" data-mix="library:42 pages:36 pencil:18">Quiet library</button>
+        <button type="button" data-mix="library:30 pages:32 rain-light:16">Rainy study</button>
         <button type="button" data-mix="rain-light:34 wind:25 thunder:22">Summer storm</button>
         <button type="button" data-mix="birds:28 river:40 wind:16">Forest morning</button>
         <button type="button" data-mix="ocean:45 fire:30 crickets:15">Coastal campfire</button>
@@ -127,6 +129,36 @@
           <div class="layer-level">
             <input type="range" min="0" max="100" value="22" aria-label="Temple gong volume">
             <output aria-hidden="true">22%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="library">
+          <label>
+            <img src="../assets/library.webp" alt="">
+            <input type="checkbox"> Library
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="42" aria-label="Library volume">
+            <output aria-hidden="true">42%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="pages">
+          <label>
+            <img src="../assets/pages.webp" alt="">
+            <input type="checkbox"> Page turns
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="36" aria-label="Page turns volume">
+            <output aria-hidden="true">36%</output>
+          </div>
+        </li>
+        <li class="sound-layer" data-sound="pencil">
+          <label>
+            <img src="../assets/pencil.webp" alt="">
+            <input type="checkbox"> Pencil
+          </label>
+          <div class="layer-level">
+            <input type="range" min="0" max="100" value="18" aria-label="Pencil volume">
+            <output aria-hidden="true">18%</output>
           </div>
         </li>
       </ul>

@@ -23,19 +23,18 @@
     </div>
     <div class="session" hidden>
       <div class="session-art">
-        <button type="button" id="customize" aria-label="Breathing settings" aria-haspopup="dialog" aria-controls="settings">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 2h4l.5 2.5 1.4.6L18 3.7l2.8 2.8-1.4 2.1.6 1.4 2 .5v3l-2 .5-.6 1.4 1.4 2.1-2.8 2.8-2.1-1.4-1.4.6L14 22h-4l-.5-2.5-1.4-.6L6 20.3l-2.8-2.8 1.4-2.1L4 14l-2-.5v-3l2-.5.6-1.4-1.4-2.1L6 3.7l2.1 1.4 1.4-.6Z"/>
-            <circle cx="12" cy="12" r="3.5"/>
-          </svg>
-          <span>Settings</span>
-        </button>
         <p id="cue" role="status" aria-atomic="true">Ready when you are</p>
         <p id="remaining" role="timer" aria-label="Time remaining">1:00</p>
       </div>
       <div class="session-controls">
         <button class="button primary" id="toggle" type="button">Start breathing</button>
         <button class="button secondary" id="end" type="button" hidden>End session</button>
+        <button type="button" class="button secondary" id="customize" title="Breathing settings" aria-label="Breathing settings" aria-haspopup="dialog" aria-controls="settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2h4l.5 2.5 1.4.6L18 3.7l2.8 2.8-1.4 2.1.6 1.4 2 .5v3l-2 .5-.6 1.4 1.4 2.1-2.8 2.8-2.1-1.4-1.4.6L14 22h-4l-.5-2.5-1.4-.6L6 20.3l-2.8-2.8 1.4-2.1L4 14l-2-.5v-3l2-.5.6-1.4-1.4-2.1L6 3.7l2.1 1.4 1.4-.6Z"/>
+            <circle cx="12" cy="12" r="3.5"/>
+          </svg>
+        </button>
         <a class="button secondary" id="home" href="../">Back home</a>
       </div>
     </div>
@@ -68,7 +67,7 @@
         </label>
       </fieldset>
       <div class="session-controls">
-        <button class="button primary" id="apply">Apply</button>
+        <button class="button primary">Apply</button>
         <button type="button" class="button secondary" id="cancel">Cancel</button>
       </div>
     </form>
