@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds or cycle through autumn fields.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds, cycle through autumn fields or watch the moon from a sleeper train.
 
 From the repo root, start a local static server.
 
@@ -57,3 +57,13 @@ Hold ← or → on the keyboard or screen to pedal in either direction. Release 
 Space or **Bell** gives one visible ring, even when silent. Enable the speaker to hear the bell and the changing road surface. The ride remembers its own sound choice and stays quiet on reload until you pedal or ring. With reduced motion, each arrow press shows one of twelve captioned still views. The bell marks stay visible until you move or reset.
 
 For a browser check, visit the direct URL, Wander chooser and Switch off link. Cross each bridge both ways, reverse mid-crossing and coast to a stop. Try holding Space with sound off and on. Cancel a touch, rotate the phone and leave the tab mid-ride. Check that the bike and sound stop on exit. Reload with each sound setting and step through a full lap in reduced motion.
+
+### [Night Crossing](http://localhost:8000/wander/night-crossing/)
+
+The sleeper train travels on its own. At the starting speed the lake, villages and two tunnels pass by in five minutes before the view repeats. Tap or hold ← to slow down or → to speed up. Release to keep the new setting. There are five speeds, from about eight minutes twenty seconds per lap to three minutes thirty-four seconds.
+
+Space or **Open window** raises the sash. Press again to reverse it. The speaker enables rain, wheels and wind for this journey. Opening the window brings the sounds closer. The train starts silently even with sound saved on.
+
+**Pause** holds the whole scene, including the rain and a moving window, and stops the sound. Choose **Resume** after pausing or leaving the tab. **Start again** restores the opening view, middle speed and closed window while preserving pause. Reduced motion replaces travel with twelve captioned still views. Use either arrow to step and Space to change the window instantly.
+
+For a browser check, visit the direct link and both choosers. Let the train complete a silent loop, hold each speed control to its limit and release. Open and close the window in each tunnel with sound enabled. Pause mid-lift, switch tabs and resume. Cancel a touch, rotate the phone and check both orientations. Try both saved sound settings after reload and step through the still views in both directions.
