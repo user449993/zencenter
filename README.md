@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village or float above the clouds.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds or cycle through autumn fields.
 
 From the repo root, start a local static server.
 
@@ -49,3 +49,11 @@ Space or **Pause** freezes the view and silences the wind. Choose **Resume** aft
 With reduced motion, choose a low, middle or high view using ↓ or ↑. Space or **Next view** advances through eight islands at that altitude.
 
 For a browser check, load the direct URL and leave the flight unattended for a loop. Hold each arrow at its limit, reverse and release. Pause mid-climb and switch tabs with sound enabled. Check that the balloon holds still and sound waits for Resume. Cancel a touch and rotate the phone. Check all three altitudes in reduced motion and return through the chooser.
+
+### [Autumn Ride](http://localhost:8000/wander/autumn-ride/)
+
+Hold ← or → on the keyboard or screen to pedal in either direction. Release to coast to a stop. A lap through the rice fields and over two wooden bridges takes about three minutes and twenty seconds at full speed. Choose **Start again** to return to the maples.
+
+Space or **Bell** gives one visible ring, even when silent. Enable the speaker to hear the bell and the changing road surface. The ride remembers its own sound choice and stays quiet on reload until you pedal or ring. With reduced motion, each arrow press shows one of twelve captioned still views. The bell marks stay visible until you move or reset.
+
+For a browser check, visit the direct URL, Wander chooser and Switch off link. Cross each bridge both ways, reverse mid-crossing and coast to a stop. Try holding Space with sound off and on. Cancel a touch, rotate the phone and leave the tab mid-ride. Check that the bike and sound stop on exit. Reload with each sound setting and step through a full lap in reduced motion.

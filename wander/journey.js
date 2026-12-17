@@ -63,9 +63,9 @@ function schedule() {
   }
 }
 
-function animate() {
+function animate(action = false) {
   schedule();
-  playSound();
+  playSound(action);
   render();
 }
 
@@ -83,7 +83,7 @@ function act() {
   } else {
     route.action();
   }
-  animate();
+  animate(true);
 }
 
 actionButton.addEventListener("click", act);
@@ -148,6 +148,7 @@ try {
 }
 
 function silence() {
+  route.silence?.();
   tracks.forEach(track => track.pause());
 }
 
@@ -163,9 +164,11 @@ sound.addEventListener("change", () => {
   render();
 });
 
-async function playSound() {
-  if (paused || !sound.checked || soundFailed || !tracks[0].paused) return;
+async function playSound(action = false) {
+  if (paused || !sound.checked || soundFailed) return;
   try {
+    if (route.play) return await route.play(action);
+    if (!tracks[0].paused) return;
     await Promise.all(Array.from(tracks, track => track.play()));
   } catch (error) {
     if (error.name !== "AbortError" && sound.checked) {
@@ -191,6 +194,7 @@ document.addEventListener("visibilitychange", () => {
 
 function instructions() {
   stop();
+  route.silence?.();
   if (motion.matches) paused = false;
   if (route.automatic) schedule();
   document.querySelector("#help").textContent = motion.matches ? route.stillHelp : route.help;
