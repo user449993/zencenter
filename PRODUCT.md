@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS, and JavaScript for the first activity.
+Static HTML, CSS, and JavaScript for all activities.
 
 ## Users
 
@@ -16,11 +16,21 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander opens Still Waters, a looping mountain lake where visitors can row, fish or simply sit. Daylight fades with distance travelled. Reduced motion turns the journey into eight described still views.
 
 ## Capabilities and Constraints
 
-Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Listen uses recordings released under CC0. Leave out activities that require third-party permission.
+Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Listen and Wander use recordings released under CC0. Leave out activities that require third-party permission.
+
+## Sound preferences
+
+New activities with sound start silent. Follow Still Waters in `wander/journey.js`. Remember the visitor’s explicit on or off choice for that activity in this browser. Store only the preference, never session content. If storage is unavailable, the toggle still works for the current visit.
+
+Opening or reloading a page stays silent even with sound enabled. Resume enabled sound on the visitor’s first relevant action, such as starting or interacting with the activity. Pause local sounds on blur, when hidden and on exit without changing the saved choice. Keep the activity usable if playback fails.
+
+Keep instrument, volume and cue controls where the activity needs them. A local sound preference never enables Listen’s separate Keep playing option.
+
+Test first use, both saved choices after reload, playback after interaction, unavailable storage, failed playback and leaving the activity.
 
 ## Accessibility & Inclusion
 

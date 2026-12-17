@@ -1,0 +1,69 @@
+body {
+  background: var(--deep-slate);
+  isolation: isolate;
+  position: relative;
+  min-height: max(100dvh, 39rem);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+canvas, body::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+body::after {
+  content: "";
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: .65;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.title span { display: block; text-transform: uppercase; letter-spacing: .24em; font-size: .75rem; font-weight: 600; margin-bottom: .85rem; }
+h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
+.dock {
+  background: linear-gradient(transparent, #092523e8 40%, var(--deep-slate));
+  color: var(--white);
+  padding: 2rem .5rem 2svh;
+}
+.dock p { margin: .55rem auto; font-size: .9rem; }
+.dock [role=status] { font: 1.25rem Newsreader, Georgia, serif; text-shadow: 0 1px 5px #061918; }
+.session-controls { margin-top: .75rem; }
+#cast { width: 9rem; padding-inline: .5rem; }
+[data-row] {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  font-size: 1.5rem;
+  width: 3.5rem;
+  padding: 0;
+}
+[data-row].held { background: var(--white); color: var(--ink); }
+.options { display: flex; justify-content: center; gap: 1.4rem; font-size: .875rem; }
+.speaker { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.speaker input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.speaker:has(:focus-visible) { outline: 2px solid currentColor; border-radius: 50%; }
+.speaker:hover, .speaker input:checked + svg { color: var(--apricot); }
+.speaker input:checked + svg .muted, .speaker input:not(:checked) + svg .waves { display: none; }
+#reset { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+@media (max-height: 48rem) {
+  .site-header { min-height: 4rem; }
+  .dock { padding-bottom: 0; }
+  .dock p { font-size: .8rem; }
+  .dock [role=status] { font-size: 1.05rem; }
+}
+@media (max-height: 33rem) and (orientation: landscape) {
+  body { min-height: max(100dvh, 21rem); }
+  .site-header { min-height: 3.5rem; }
+  .wordmark { font-size: 1.25rem; }
+  .title { position: absolute; top: .75rem; align-self: center; }
+  .title span { display: none; }
+  h1 { font-size: 2rem; }
+  .dock { margin-top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 1rem .75rem .4rem; }
+  .session-controls { margin: 0; grid-row: 1 / 3; grid-column: 2; }
+  .dock p { margin: .1rem auto; }
+  .options { grid-column: 1 / -1; }
+}

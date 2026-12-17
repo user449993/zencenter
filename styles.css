@@ -762,3 +762,10 @@ body:has(.activity) {
   #settings input { height: 2rem; }
   .rhythms { margin-block: .25rem .75rem; }
 }
+
+.site-header nav a.wander-link::before { background-image: url(assets/wander.svg); }
+@media (max-width: 27rem) {
+  body:has(.home) .site-header { flex-direction: column; padding-top: .5rem; }
+  body:has(.home) nav { width: 100%; justify-content: space-evenly; }
+  .home { padding-top: 4svh; }
+}

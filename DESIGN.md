@@ -10,7 +10,15 @@ Listen pairs twelve illustrated sound layers with six presets. Each woodblock-st
 
 Draw sizes the canvas to the initial screen, then keeps its proportions so resizing preserves existing strokes. Draw opens with a butterfly made using the brush. The first stroke replaces this preview. Spring-driven strands follow each gesture in one of six colors. Mirror reflects across the center line and rotation repeats each stroke around the canvas center. Undo retains up to five changes, including clears. PNG exports include the dark ground and omit guides. The keyboard cursor fills in when marking is enabled.
 
+Wander opens directly on Still Waters. The original boat mark in `assets/wander.svg` leads from the homepage to a full-screen lake. Local canvas paths in `wander/lake.js` echo the rider, pine silhouettes and vermilion sun of `assets/lake.webp`. Hills move more slowly than the shore, with reflections below and reeds close to the viewer. The title sits in the open sky and the controls on dark water. At dusk, lanterns flank each landmark and cast broken reflections on the water. Casting lifts the rod and sends the float out in an arc. Retrieval reverses the movement. The scene rests between actions. A still view and caption at each landmark replace continuous movement for reduced motion.
+
+## Sound control
+
+Use the speaker toggle in `wander/index.html` and `wander/lake.css` for optional sound. Place it beside the secondary controls. Show a speaker with a cross when off and sound waves when enabled. The icon reflects the visitor’s choice even while playback is paused. Use a native checkbox with an accessible name describing the sound, a tooltip, visible keyboard focus and a touch target of at least 44 × 44 CSS pixels. Follow [Sound preferences](PRODUCT.md#sound-preferences) for playback and storage.
+
 ## Audio provenance
+
+Still Waters pairs Listen’s local River (`listen/audio/river.mp3`) and Soft wind (`listen/audio/wind.mp3`) loops for water and rustling reeds. Both loops are opt-in and use the CC0 sources below.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
