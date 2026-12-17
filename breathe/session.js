@@ -4,7 +4,6 @@ const cue = document.querySelector("#cue");
 const remaining = document.querySelector("#remaining");
 const toggle = document.querySelector("#toggle");
 const end = document.querySelector("#end");
-const home = document.querySelector("#home");
 
 const customize = document.querySelector("#customize");
 const settings = document.querySelector("#settings");
@@ -22,7 +21,6 @@ let frame = 0;
 
 function showState(nextState, message) {
   const endHadFocus = document.activeElement === end;
-  const homeHadFocus = document.activeElement === home;
   const active = nextState === "running" || nextState === "paused";
 
   state = nextState;
@@ -35,10 +33,9 @@ function showState(nextState, message) {
     complete: "Breathe again",
   }[state];
   end.hidden = !active;
-  home.hidden = active;
   customize.hidden = active;
 
-  if ((!active && endHadFocus) || (active && homeHadFocus)) toggle.focus();
+  if (!active && endHadFocus) toggle.focus();
 }
 
 function showRemaining(seconds) {

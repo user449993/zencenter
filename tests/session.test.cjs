@@ -8,7 +8,7 @@ test("a one-minute session follows the cues, pauses time, and can restart or end
   let now = 0;
   let nextFrame;
   const elements = new Map(
-    [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#home", "#customize", "#settings", "#cancel"].map(selector => [
+    [".session", ".session-art", "#cue", "#remaining", "#toggle", "#end", "#customize", "#settings", "#cancel"].map(selector => [
       selector, {
         style: { setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; } },
         addEventListener(type, callback) { this[type] = callback; },

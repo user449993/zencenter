@@ -2,9 +2,13 @@
 
 Zen Center uses a full-bleed lake print with warm paper, pine green ink and a vermilion sun. Keep the sky clear for the headline and start control. Portrait layouts center the text above the lake. Newsreader sets the wordmark and headings, with italic emphasis on “minute.” Controls and instructions use the system sans serif. The generated landscape, custom SVG marks and licensed fonts are served locally from `assets/`.
 
+Give Start breathing its own space beside the lake. Center the outlined Surprise me button below the activity links so it clearly applies to the whole collection. Keep the boat visible beneath the controls. Below the lake, set the mood question and group headings in Newsreader on warm paper. Circular crops of the local wind, lake, birds and ocean prints accompany the plain activity links. A vermilion arrow marks each destination. A mood with a single link has a tap target that includes its illustration and heading. Leave room for new activities here without extending the header.
+
+Every activity header pairs the Zen Center wordmark with a visible ← Back home link on the right. Keep activity shortcuts on the homepage.
+
 Activity pages use the full viewport with the landscape shaded pine green behind light controls. The introduction disappears during a breathing session to leave the center of the screen for the cue.
 
-An apricot circle expands and contracts around the breathing cue and timer with each inhale and exhale, staying still during holds. The default is one minute with five seconds in and five seconds out. Both homepage links open the ready screen. The settings gear sits between the start button and Back home before and after each session. It stays hidden while running or paused. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the pine green surface and the page frame.
+An apricot circle expands and contracts around the breathing cue and timer with each inhale and exhale, staying still during holds. The default is one minute with five seconds in and five seconds out. Every homepage link to Breathe opens the ready screen. The settings gear sits beside the start button before and after each session. It stays hidden while running or paused. Text names each phase and the timer shows the time remaining. Reduced-motion mode keeps the drawing stationary. The cue, end control, and way home stay easy to find, with focus visible against both the pine green surface and the page frame.
 
 Listen pairs twelve illustrated sound layers with six presets. Each woodblock-style print is a toggle. A checkmark and apricot outline identify selected sounds. Volume sliders enable their layer when adjusted. On phones the playback controls stay above the two-column gallery.
 

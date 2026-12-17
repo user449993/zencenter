@@ -18,6 +18,21 @@ People who want a short, quiet break after work.
 
 Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander opens Still Waters, a looping mountain lake where visitors can row, fish or simply sit. Daylight fades with distance travelled. Reduced motion turns the journey into eight described still views.
 
+## Choosing a break
+
+Give every activity a direct Back home link in its header. Keep Start breathing one click away on the homepage. Ask “What do you feel like doing?” and show only moods with at least one available destination. The table includes planned activities. Link each one only when it ships.
+
+| Mood | Activities |
+| --- | --- |
+| Slow down | Breathe, Rest |
+| Switch off | Wander, Gaze |
+| Keep my hands busy | Garden, Unwind, Flow |
+| Be creative | Draw, Compose |
+| Clear my head | Release, Observe |
+| Background ambience | Listen |
+
+Surprise me gives each distinct destination an equal chance and opens its ordinary entry screen. It never starts a timer or sound. Keep direct links available without JavaScript.
+
 ## Capabilities and Constraints
 
 Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Listen and Wander use recordings released under CC0. Leave out activities that require third-party permission.
