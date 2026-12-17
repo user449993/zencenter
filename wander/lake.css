@@ -71,34 +71,37 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
 .night { color: var(--paper); }
 .night .mark { filter: brightness(0) invert(96%); }
 .night .dock { background: linear-gradient(transparent, #081c2be8 38%, #081c2b); }
-.night #action:disabled { background: #394953; color: #efe7d9; cursor: default; }
-.night h1 { font-size: clamp(2.15rem, min(8vw, 8svh), 5.5rem); }
+:is(.night, .flight) #action:disabled { background: #394953; color: #efe7d9; cursor: default; }
+:is(.night, .flight) h1 { font-size: clamp(2.15rem, min(8vw, 8svh), 5.5rem); }
 @media (max-height: 40rem) {
-  .night .site-header { min-height: 3rem; }
-  .night h1 { font-size: 1.8rem; }
-  .night .title a { min-height: 44px; margin: 0; }
+  :is(.night, .flight) .site-header { min-height: 3rem; }
+  :is(.night, .flight) h1 { font-size: 1.8rem; }
+  :is(.night, .flight) .title a { min-height: 44px; margin: 0; }
 }
 @media (max-height: 33rem) and (orientation: landscape) {
-  .night h1 { font-size: min(4vw, 1.8rem); }
-  .night .title a { top: 1.5rem; }
+  :is(.night, .flight) h1 { font-size: min(4vw, 1.8rem); }
+  :is(.night, .flight) .title a { top: 1.5rem; }
 }
 .night .title { text-shadow: 0 1px 5px #102339; }
-.night [role=status] { min-height: 2em; display: grid; align-content: end; }
+:is(.night, .flight) [role=status] { min-height: 2em; display: grid; align-content: end; }
 @media (max-height: 40rem) and (orientation: portrait) {
-  .night { min-height: max(100dvh, 35rem); }
-  .night .dock { padding-top: .5rem; }
-  .night .dock p { margin: .25rem auto; }
+  :is(.night, .flight) { min-height: max(100dvh, 35rem); }
+  :is(.night, .flight) .dock { padding-top: .5rem; }
+  :is(.night, .flight) .dock p { margin: .25rem auto; }
 }
 @media (max-width: 39rem) and (orientation: landscape) {
-  .night .wordmark { font-size: 1rem; }
-  .night .site-header { font-size: .85rem; }
-  .night .dock { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
-  .night .dock p { font-size: .75rem; }
-  .night .dock [role=status] { font-size: .95rem; }
-  .night #action { width: 7rem; }
-  .night [data-row] { width: 44px; }
+  :is(.night, .flight) .wordmark { font-size: 1rem; }
+  :is(.night, .flight) .site-header { font-size: .85rem; }
+  :is(.night, .flight) .dock { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
+  :is(.night, .flight) .dock p { font-size: .75rem; }
+  :is(.night, .flight) .dock [role=status] { font-size: .95rem; }
+  :is(.night, .flight) #action { width: 7rem; }
+  :is(.night, .flight) [data-row] { width: 44px; }
 }
 @media (max-height: 21rem) and (orientation: landscape) {
-  .night { min-height: max(100dvh, 20rem); }
-  .night .dock { padding-block: .5rem 0; row-gap: 0; }
+  :is(.night, .flight) { min-height: max(100dvh, 20rem); }
+  :is(.night, .flight) .dock { padding-block: .5rem 0; row-gap: 0; }
 }
+
+.flight [data-row]:disabled { opacity: .5; cursor: default; }
+.flight .dock { background: linear-gradient(transparent, #092523eb 33%, var(--deep-slate)); }

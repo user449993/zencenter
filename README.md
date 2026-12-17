@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake or carry a lantern through a sleeping village.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village or float above the clouds.
 
 From the repo root, start a local static server.
 
@@ -20,7 +20,7 @@ When adding a destination, put its relative directory link (for example, `./wand
 
 ## Wander
 
-The [illustrated chooser](http://localhost:8000/wander/journeys/) opens from Wander in the homepage header and from either journey’s title. **Switch off** links directly to the journeys. Surprise me samples each journey once and skips the chooser. All links work without JavaScript. The journeys themselves require JavaScript.
+The [illustrated chooser](http://localhost:8000/wander/journeys/) opens from Wander in the homepage header and from each journey’s title. **Switch off** links directly to the journeys. Surprise me samples each journey once and skips the chooser. All links work without JavaScript. The journeys themselves require JavaScript.
 
 For each new journey, add one illustrated link to `wander/journeys/index.html` and one destination under Switch off. The gallery wraps automatically. Keep existing directory URLs stable. Load `wander/canvas.js`, the scene script, then `wander/journey.js`. The scene supplies its own route, captions, actions and sound preference key. The controller handles movement, input, motion preferences, resize and audio lifecycle.
 
@@ -39,3 +39,13 @@ Hold ← or → on the keyboard or screen to walk. Release to slow down. A ring 
 The speaker controls wind, crickets and distant chimes independently of Still Waters. After a reload, a saved on choice waits for movement or a lighting action. Reduced motion gives 13 captioned views, one per arrow press.
 
 For a browser check, open the direct link and try both directions from the chooser and homepage. Light one of the first two lanterns, walk away, then return to verify only that one glows. Start again and reach the overlook without lighting anything. Check the bridge, bamboo and shrine in both orientations. Try holding and cancelling a touch, switching tabs while walking, reloading with sound on and off, and stepping back from the overlook with reduced motion.
+
+### [Above the Clouds](http://localhost:8000/wander/above-the-clouds/)
+
+The balloon moves forward on its own and returns to the opening sky every three minutes and twenty seconds. Hold ↑ or ↓ on the keyboard or screen to rise or descend. Release to coast to a steady altitude. Look high for kites and other balloons, or low for bridges and waterfalls. The balloon passes safely through the scenery.
+
+Space or **Pause** freezes the view and silences the wind. Choose **Resume** after a pause or a switch to another tab. **Return to sunrise** restores the starting view and altitude, keeping a paused flight paused. The speaker remembers a separate wind preference. Automatic travel stays silent until you interact.
+
+With reduced motion, choose a low, middle or high view using ↓ or ↑. Space or **Next view** advances through eight islands at that altitude.
+
+For a browser check, load the direct URL and leave the flight unattended for a loop. Hold each arrow at its limit, reverse and release. Pause mid-climb and switch tabs with sound enabled. Check that the balloon holds still and sound waits for Resume. Cancel a touch and rotate the phone. Check all three altitudes in reduced motion and return through the chooser.
