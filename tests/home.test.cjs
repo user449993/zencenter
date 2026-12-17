@@ -55,7 +55,7 @@ test("every mood has plain links to shipped activities under the repository path
   }
   assert.deepEqual(groups, {
     "Slow down": ["./breathe/"],
-    "Switch off": ["./wander/the-last-lantern/", "./wander/"],
+    "Switch off": ["./wander/above-the-clouds/", "./wander/the-last-lantern/", "./wander/"],
     "Be creative": ["./draw/"],
     "Background ambience": ["./listen/"],
   });

@@ -16,7 +16,9 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander offers a choice of journeys. In Still Waters, visitors can row, fish or simply sit on a looping mountain lake. Daylight fades with distance travelled. In The Last Lantern, visitors walk through a sleeping village to an overlook. Lighting roadside lanterns is optional. They stay lit on the walk back until the visitor starts a fresh walk. Reduced motion offers eight described still views on the lake and thirteen in the village.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander offers a choice of journeys. In Still Waters, visitors can row, fish or simply sit on a looping mountain lake. Daylight fades with distance travelled. In The Last Lantern, visitors walk through a sleeping village to an overlook. Lighting roadside lanterns is optional. They stay lit on the walk back until the visitor starts a fresh walk. In Above the Clouds, a balloon drifts forward automatically. Visitors can change altitude to find different sights or pause to linger. Leaving the window pauses the flight until the visitor resumes it.
+
+Reduced motion offers eight described still views on the lake, thirteen in the village and eight at each of three altitudes in the balloon.
 
 ## Choosing a break
 

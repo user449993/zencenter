@@ -4,7 +4,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
-function journey(still = false, storage = new Map(), village = false) {
+function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
   const elements = {};
   let now = 0;
   let frame;
@@ -20,22 +20,26 @@ function journey(still = false, storage = new Map(), village = false) {
     querySelectorAll: selector => selector === "audio" ? [audio] : [],
     querySelector: selector => elements[selector] = { ...window },
   };
-  const files = [village ? "the-last-lantern/village.js" : "lake.js", "journey.js"];
+  const files = [sceneFile, "journey.js"];
   const code = files.map(file => readFileSync(path.join(__dirname, "../wander", file), "utf8")).join("\n");
-  runInNewContext(code + (village
-    ? "\nfunction paint(target) { record({position, speed, target, lit: [...lit]}); }"
-    : "\nfunction paint(position, distance, speed, line) { record({position, distance, speed, line}); }"), {
+  const snapshot = {
+    "lake.js": "position, distance, speed, line",
+    "the-last-lantern/village.js": "position, speed, target: target(), lit: [...lit]",
+    "above-the-clouds/sky.js": "position, speed, altitude",
+  }[sceneFile];
+  const motion = { ...window, matches: still };
+  runInNewContext(code + `\nfunction paint(altitude) { record({${snapshot}}); }`, {
     Path2D: class {},
     record(value) { scene = structuredClone(value); },
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
-    window, document, canvas: {}, matchMedia: () => ({ ...window, matches: still }),
+    window, document, canvas: { clientWidth: 1080, clientHeight: 800 }, matchMedia: () => motion,
     ResizeObserver: class { observe() {} },
     performance: { now: () => now },
     requestAnimationFrame(callback) { frame = callback; return 1; },
     cancelAnimationFrame() { frame = undefined; },
   });
   return {
-    window, document, elements, audio, pending: () => !!frame,
+    window, document, motion, elements, audio, pending: () => !!frame,
     read: () => scene,
     press: (key, repeat = false) => window.keydown({ key, repeat, target: { matches: () => false }, preventDefault() {} }),
     advance(count, fps) {
@@ -134,7 +138,7 @@ test("sound defaults off and remembers the choice across blur and return visits"
 });
 
 test("one Space lights only the indicated lantern, even within reach of two", () => {
-  const walk = journey(true, new Map(), true);
+  const walk = journey(true, new Map(), "the-last-lantern/village.js");
   assert.equal(walk.read().target, 80);
   walk.press(" ");
   walk.press(" ", true);
@@ -151,7 +155,7 @@ test("one Space lights only the indicated lantern, even within reach of two", ()
 });
 
 test("still walk reaches the overlook and returns without any required lights", () => {
-  const walk = journey(true, new Map(), true);
+  const walk = journey(true, new Map(), "the-last-lantern/village.js");
   for (let i = 0; i < 13; i++) walk.press("ArrowRight");
   assert.match(walk.elements["[role=status]"].textContent, /Overlook/);
   assert.equal(walk.read().position, 7200);
@@ -162,7 +166,7 @@ test("still walk reaches the overlook and returns without any required lights", 
 });
 
 test("walking brakes, clears input on hide and settles at the overlook", () => {
-  const walk = journey(false, new Map(), true);
+  const walk = journey(false, new Map(), "the-last-lantern/village.js");
   walk.press("ArrowRight");
   walk.advance(60, 60);
   walk.window.keyup({ key: "ArrowRight" });
@@ -184,25 +188,25 @@ test("walking brakes, clears input on hide and settles at the overlook", () => {
 
 test("village preference is independent, resumes only after interaction and survives exit", () => {
   const storage = new Map([["wander.sound", "on"]]);
-  const walk = journey(true, storage, true);
+  const walk = journey(true, storage, "the-last-lantern/village.js");
   assert.equal(walk.elements.input.checked, false);
   walk.elements.input.checked = true;
   walk.elements.input.change();
   assert.equal(walk.audio.paused, false);
   walk.window.pagehide();
   assert.equal(walk.audio.paused, true);
-  const next = journey(true, storage, true);
+  const next = journey(true, storage, "the-last-lantern/village.js");
   assert.equal(next.audio.paused, true);
   next.press(" ");
   assert.equal(next.audio.paused, false);
   next.elements.input.checked = false;
   next.elements.input.change();
-  assert.equal(journey(true, storage, true).elements.input.checked, false);
+  assert.equal(journey(true, storage, "the-last-lantern/village.js").elements.input.checked, false);
   assert.equal(journey(true, storage).elements.input.checked, true);
 });
 
 test("blocked storage and rejected playback leave the walk usable", async () => {
-  const walk = journey(true, null, true);
+  const walk = journey(true, null, "the-last-lantern/village.js");
   walk.elements.input.checked = true;
   walk.elements.input.change();
   assert.equal(walk.audio.paused, false);
@@ -214,4 +218,138 @@ test("blocked storage and rejected playback leave the walk usable", async () => 
   assert.match(walk.elements["[role=status]"].textContent, /unavailable/);
   walk.press(" ");
   assert.deepEqual(walk.read().lit, [680]);
+});
+
+function flight(still = false, storage) {
+  return journey(still, storage, "above-the-clouds/sky.js");
+}
+
+test("unattended flight completes a silent circuit at different frame rates", () => {
+  for (const fps of [30, 60]) {
+    const sky = flight(false, new Map([["wander.clouds.sound", "on"]]));
+    const opening = sky.elements["[role=status]"].textContent;
+    sky.advance(100*fps, fps);
+    assert.ok(Math.abs(sky.read().position - 3600) < 1e-6);
+    sky.advance(100*fps+1, fps);
+    assert.ok(Math.abs(sky.read().position - 36/fps) < 1e-6);
+    assert.equal(sky.elements["[role=status]"].textContent, opening);
+    assert.equal(sky.audio.paused, true);
+    assert.equal(sky.pending(), true);
+  }
+});
+
+test("altitude eases to both bounds, reverses and holds after coasting", () => {
+  const sky = flight();
+  sky.press("ArrowUp");
+  sky.advance(35, 10);
+  assert.ok(sky.read().altitude > .98 && sky.read().altitude < 1);
+  sky.advance(60, 10);
+  assert.equal(sky.read().altitude, 1);
+  sky.press("ArrowDown");
+  sky.advance(3, 10);
+  assert.ok(sky.read().speed > 0);
+  sky.advance(90, 10);
+  assert.equal(sky.read().altitude, -1);
+  sky.press("ArrowUp");
+  sky.advance(20, 10);
+  sky.window.keyup({ key: "ArrowUp" });
+  const released = sky.read().altitude;
+  sky.advance(6, 10);
+  const held = sky.read().altitude;
+  assert.ok(held > released && held < 0);
+  sky.advance(50, 10);
+  assert.equal(sky.read().altitude, held);
+});
+
+test("pause and backgrounding freeze flight, clear input and wait for explicit resume", () => {
+  const sky = flight();
+  sky.elements.input.checked = true;
+  sky.elements.input.change();
+  for (const pause of [
+    () => sky.press(" "),
+    () => sky.window.blur(),
+    () => { sky.document.hidden = true; sky.document.visibilitychange(); },
+    () => sky.window.pagehide(),
+  ]) {
+    sky.press("ArrowUp");
+    sky.advance(2, 10);
+    assert.equal(sky.audio.paused, false);
+    pause();
+    const stopped = sky.read();
+    assert.equal(stopped.speed, 0);
+    assert.equal(sky.elements["#action"].textContent, "Resume");
+    sky.document.hidden = false;
+    sky.document.visibilitychange();
+    sky.press("ArrowDown");
+    sky.advance(30, 10);
+    assert.deepEqual(sky.read(), stopped);
+    assert.equal(sky.pending(), false);
+    assert.equal(sky.audio.paused, true);
+    sky.elements["#action"].click();
+    sky.advance(1, 10);
+    assert.equal(sky.read().altitude, stopped.altitude);
+    assert.ok(sky.read().position > stopped.position);
+    assert.equal(sky.audio.paused, false);
+  }
+});
+
+test("reduced motion gives eight still views at each altitude and resets without animation", () => {
+  const sky = flight(true);
+  const captions = new Set();
+  for (const key of ["ArrowDown", "ArrowUp", "ArrowUp"]) {
+    sky.press(key);
+    sky.press(key, true);
+    for (let i=0; i<8; i++) {
+      captions.add(sky.elements["[role=status]"].textContent);
+      sky.press(" ");
+    }
+    assert.equal(sky.read().position, 0);
+    assert.equal(sky.pending(), false);
+  }
+  assert.equal(captions.size, 24);
+  sky.elements["#reset"].click();
+  assert.equal(sky.read().altitude, 0);
+  sky.motion.matches = false;
+  sky.motion.change();
+  assert.equal(sky.pending(), true);
+  sky.motion.matches = true;
+  sky.motion.change();
+  assert.equal(sky.pending(), false);
+});
+
+test("the wind preference is independent and automatic travel never enables audio", () => {
+  const storage = new Map([["wander.sound", "on"]]);
+  const sky = flight(false, storage);
+  assert.equal(sky.elements.input.checked, false);
+  sky.elements.input.checked = true;
+  sky.elements.input.change();
+  const next = flight(false, storage);
+  assert.equal(next.elements.input.checked, true);
+  assert.equal(next.audio.paused, true);
+  next.press("ArrowUp");
+  assert.equal(next.audio.paused, false);
+  next.elements.input.checked = false;
+  next.elements.input.change();
+  assert.equal(flight(false, storage).elements.input.checked, false);
+  assert.equal(storage.get("wander.sound"), "on");
+});
+
+test("failed wind playback leaves the balloon flying and allows retry without storage", async () => {
+  const sky = flight(false, null);
+  const toggle = sky.elements.input;
+  const play = sky.audio.play;
+  sky.audio.play = () => Promise.reject(new Error("unavailable"));
+  toggle.checked = true;
+  toggle.change();
+  await new Promise(resolve => setImmediate(resolve));
+  sky.advance(10, 10);
+  assert.match(sky.elements["[role=status]"].textContent, /Wind unavailable/);
+  assert.ok(sky.read().position > 0);
+  sky.audio.play = play;
+  toggle.checked = false;
+  toggle.change();
+  toggle.checked = true;
+  toggle.change();
+  assert.equal(sky.audio.paused, false);
+  assert.doesNotMatch(sky.elements["[role=status]"].textContent, /unavailable/);
 });

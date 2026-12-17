@@ -8,15 +8,21 @@ let position = 0;
 let distance = 0;
 let speed = 0;
 let direction = 0;
+let paused = Boolean(route.automatic && document.hidden);
+let soundFailed = false;
 let frame;
 let last;
 
 function describe(caption) {
+  if (soundFailed) caption += " " + route.soundError;
   if (description.textContent !== caption) description.textContent = caption;
 }
 
 function render() {
-  buttons.forEach(button => button.classList.toggle("held", direction === Number(button.dataset.row)));
+  buttons.forEach(button => {
+    if (button.disabled !== paused) button.disabled = paused;
+    button.classList.toggle("held", direction === Number(button.dataset.row));
+  });
   route.render();
 }
 
@@ -50,23 +56,33 @@ function stop() {
   speed = direction = 0;
 }
 
-function animate() {
-  if (!motion.matches && frame === undefined) {
+function schedule() {
+  if (!paused && !motion.matches && frame === undefined) {
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
+}
+
+function animate() {
+  schedule();
   playSound();
   render();
 }
 
 function move(value) {
+  if (paused) return;
   if (!motion.matches) direction = value;
   route.start(value);
   animate();
 }
 
 function act() {
-  route.action();
+  if (route.automatic && !motion.matches) {
+    if (!paused) return pause();
+    paused = false;
+  } else {
+    route.action();
+  }
   animate();
 }
 
@@ -75,6 +91,7 @@ document.querySelector("#reset").addEventListener("click", () => {
   stop();
   position = distance = 0;
   route.reset();
+  if (route.automatic) schedule();
   render();
 });
 
@@ -90,6 +107,7 @@ for (const button of buttons) {
   });
   button.addEventListener("pointercancel", () => {
     stop();
+    if (route.automatic) schedule();
     route.settle?.();
     render();
   });
@@ -103,6 +121,7 @@ for (const button of buttons) {
 }
 
 function arrow(event) {
+  if (route.vertical) return event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
   return event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
 }
 
@@ -138,23 +157,27 @@ sound.addEventListener("change", () => {
   } catch {
     // The toggle still works when storage is disabled.
   }
+  soundFailed = false;
   if (sound.checked) playSound();
   else silence();
+  render();
 });
 
 async function playSound() {
-  if (!sound.checked || !tracks[0].paused) return;
+  if (paused || !sound.checked || soundFailed || !tracks[0].paused) return;
   try {
     await Promise.all(Array.from(tracks, track => track.play()));
   } catch (error) {
-    if (error.name !== "AbortError") {
+    if (error.name !== "AbortError" && sound.checked) {
       silence();
-      description.textContent = route.soundError;
+      soundFailed = true;
+      render();
     }
   }
 }
 
 function pause() {
+  if (route.automatic && !motion.matches) paused = true;
   stop();
   route.settle?.();
   silence();
@@ -168,6 +191,8 @@ document.addEventListener("visibilitychange", () => {
 
 function instructions() {
   stop();
+  if (motion.matches) paused = false;
+  if (route.automatic) schedule();
   document.querySelector("#help").textContent = motion.matches ? route.stillHelp : route.help;
   render();
 }
