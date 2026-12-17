@@ -10,30 +10,6 @@ const shores = [
 ];
 const spacing = 900;
 const circuit = shores.length * spacing;
-const canvas = document.querySelector("canvas");
-const ctx = canvas.getContext("2d");
-const ink = "#102a2a";
-const random = i => Math.abs(Math.sin(i * 781.93) * 7941) % 1;
-
-function shape(d, color = ink) {
-  ctx.fillStyle = color;
-  ctx.fill(new Path2D(d));
-}
-
-function oval(x, y, w, h, color) {
-  ctx.beginPath();
-  ctx.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.fill();
-}
-
-function wash(top, bottom, ...colors) {
-  const gradient = ctx.createLinearGradient(0, top, 0, bottom);
-  colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, top, canvas.width / ctx.getTransform().a, bottom - top);
-}
-
 function hills(width, position, period, base, color) {
   ctx.beginPath();
   const offset = position * period / circuit;
@@ -212,3 +188,42 @@ function paint(position, distance, speed, line, still) {
     }
   }
 }
+
+let cast = false;
+let line = 0;
+
+const route = {
+  soundKey: "wander.sound",
+  soundError: "Lake sounds unavailable.",
+  help: "Hold ← or → to row. Press Space to cast or retrieve.",
+  stillHelp: "Tap ← or → for a still view. Space casts or retrieves.",
+  move(delta) {
+    position = (position + delta + circuit) % circuit;
+    distance += Math.abs(delta);
+  },
+  start(value) {
+    cast = false;
+    if (motion.matches) this.move((Math.round(position / spacing) + value) * spacing - position);
+  },
+  action() {
+    stop();
+    cast = !cast;
+  },
+  reset() {
+    cast = false;
+    line = 0;
+  },
+  settle() { line = Number(cast); },
+  update(dt) {
+    line = cast ? Math.min(1, line + dt / 1.3) : Math.max(0, line - dt / 1.05);
+    return line !== Number(cast);
+  },
+  render() {
+    const index = Math.round(position / spacing);
+    describe((distance >= circuit ? "Dusk · " : "") + shores[index % shores.length][0]);
+    const label = cast ? "Retrieve line" : "Cast a line";
+    if (actionButton.textContent !== label) actionButton.textContent = label;
+    if (motion.matches) this.settle();
+    paint(position, distance, speed, line, motion.matches);
+  },
+};

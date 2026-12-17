@@ -7,6 +7,7 @@
   <title>Still Waters · Wander · Zen Center</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="lake.css">
+  <script defer src="canvas.js"></script>
   <script defer src="lake.js"></script>
   <script defer src="journey.js"></script>
 </head>
@@ -18,14 +19,14 @@
   <main>
     <canvas aria-hidden="true"></canvas>
     <div class="title">
-      <span>Wander</span>
+      <a href="journeys/">Wander journeys</a>
       <h1>Still <em>Waters</em></h1>
     </div>
     <div class="dock">
       <p role="status"></p>
       <div class="session-controls">
         <button class="button secondary" data-row="-1" aria-label="Row left">←</button>
-        <button class="button primary" id="cast">Cast a line</button>
+        <button class="button primary" id="action">Cast a line</button>
         <button class="button secondary" data-row="1" aria-label="Row right">→</button>
       </div>
       <p id="help">Hold ← or → to row. Press Space to cast or retrieve.</p>

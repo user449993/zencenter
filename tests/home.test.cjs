@@ -37,7 +37,8 @@ test("Surprise me belongs to the collection and each activity links home from it
   for (const [, href] of moods.matchAll(/<a href="([^"]+)"/g)) {
     const activity = readFileSync(path.join(root, href, "index.html"), "utf8");
     const header = activity.match(/<header[\s\S]*?<\/header>/)[0];
-    assert.ok(header.includes('href="../">← Back home</a>'), href);
+    const back = header.match(/href="([^"]+)">← Back home<\/a>/)[1];
+    assert.equal(new URL(back, new URL(href, base)).href, base);
   }
 });
 
@@ -54,7 +55,7 @@ test("every mood has plain links to shipped activities under the repository path
   }
   assert.deepEqual(groups, {
     "Slow down": ["./breathe/"],
-    "Switch off": ["./wander/"],
+    "Switch off": ["./wander/the-last-lantern/", "./wander/"],
     "Be creative": ["./draw/"],
     "Background ambience": ["./listen/"],
   });
@@ -76,4 +77,20 @@ test("Surprise me skips missing pages even on a partial deployment", async () =>
   const paths = ["./missing/", "./draw/"];
   assert.equal(await surprise(paths, 0, [base + "missing/"]), base + "draw/");
   assert.equal(await surprise(paths, 0, [base + "missing/", base + "draw/"]), undefined);
+});
+
+test("Wander chooser links directly to the same journeys as Switch off", () => {
+  const chooser = home.match(/class="wander-link" href="([^"]+)"/)[1];
+  const html = readFileSync(path.join(root, chooser, "index.html"), "utf8");
+  const links = [...html.matchAll(/<a href="([^"]+)">\s*<img src="([^"]+)"/g)];
+  const journeys = links.map(([, href, art]) => {
+    assert.ok(statSync(path.join(root, chooser, art)).size);
+    const page = readFileSync(path.join(root, chooser, href, "index.html"), "utf8");
+    const back = page.match(/href="([^"]+)">Wander journeys/)[1];
+    const url = new URL(href, new URL(chooser, base));
+    assert.equal(new URL(back, url).href, new URL(chooser, base).href);
+    return url.href;
+  });
+  const direct = [...home.matchAll(/<a href="(\.\/wander\/[^"]*)"/g)];
+  assert.deepEqual(journeys.sort(), direct.map(([, link]) => new URL(link, base).href).sort());
 });

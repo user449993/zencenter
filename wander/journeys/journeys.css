@@ -1,0 +1,26 @@
+main {
+  max-width: 80rem;
+  padding-block: 4svh 8svh;
+  text-align: center;
+}
+p { margin: .55rem 0 0; line-height: 1.5; text-wrap: pretty; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 2rem;
+  margin-top: clamp(2rem, 6svh, 4rem);
+  text-align: left;
+}
+nav a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+h2 {
+  margin: 1.3rem 0 0;
+  font: 400 clamp(1.8rem, 3vw, 2.6rem)/1 Newsreader, Georgia, serif;
+  letter-spacing: -.035em;
+}
+.arrow { display: inline-block; vertical-align: middle; color: #a43d22; margin-left: .25rem; }
+nav a:hover h2 { color: #a43d22; }
+@media (max-width: 48rem) {
+  main { padding-top: 1rem; }
+  h2 { margin-top: 1rem; }
+}

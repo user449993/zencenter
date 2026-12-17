@@ -1,4 +1,4 @@
-const castButton = document.querySelector("#cast");
+const actionButton = document.querySelector("#action");
 const buttons = document.querySelectorAll("[data-row]");
 const description = document.querySelector("[role=status]");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,25 +8,16 @@ let position = 0;
 let distance = 0;
 let speed = 0;
 let direction = 0;
-let cast = false;
-let line = 0;
 let frame;
 let last;
 
-function render() {
-  const index = Math.round(position / spacing);
-  const caption = (distance >= circuit ? "Dusk · " : "") + shores[index % shores.length][0];
+function describe(caption) {
   if (description.textContent !== caption) description.textContent = caption;
-  const label = cast ? "Retrieve line" : "Cast a line";
-  if (castButton.textContent !== label) castButton.textContent = label;
-  buttons.forEach(button => button.classList.toggle("held", direction === Number(button.dataset.row)));
-  if (motion.matches) line = Number(cast);
-  paint(position, distance, speed, line, motion.matches);
 }
 
-function travel(delta) {
-  position = (position + delta + circuit) % circuit;
-  distance += Math.abs(delta);
+function render() {
+  buttons.forEach(button => button.classList.toggle("held", direction === Number(button.dataset.row)));
+  route.render();
 }
 
 function tick(now) {
@@ -41,14 +32,15 @@ function tick(now) {
     const ramp = Math.abs(target - speed) / acceleration;
     const seconds = Math.min(remaining, ramp);
     const next = seconds === ramp ? target : speed + Math.sign(target - speed) * seconds * acceleration;
-    travel(cruise * seconds * (speed + next) / 2);
+    const delta = cruise * seconds * (speed + next) / 2;
     speed = next;
+    route.move(delta);
     remaining -= seconds;
   }
-  if (remaining && speed) travel(cruise * speed * remaining);
-  line = cast ? Math.min(1, line + dt / 1.3) : Math.max(0, line - dt / 1.05);
+  if (remaining && speed) route.move(cruise * speed * remaining);
+  const changing = route.update?.(dt);
   render();
-  if (speed || direction || line !== Number(cast)) frame = requestAnimationFrame(tick);
+  if (speed || direction || changing) frame = requestAnimationFrame(tick);
   else frame = undefined;
 }
 
@@ -67,27 +59,22 @@ function animate() {
   render();
 }
 
-function row(value) {
-  cast = false;
-  if (motion.matches) {
-    travel((Math.round(position/spacing)+value)*spacing-position);
-  } else {
-    direction = value;
-  }
+function move(value) {
+  if (!motion.matches) direction = value;
+  route.start(value);
   animate();
 }
 
-function toggleCast() {
-  stop();
-  cast = !cast;
+function act() {
+  route.action();
   animate();
 }
 
-castButton.addEventListener("click", toggleCast);
+actionButton.addEventListener("click", act);
 document.querySelector("#reset").addEventListener("click", () => {
   stop();
-  position = distance = line = 0;
-  cast = false;
+  position = distance = 0;
+  route.reset();
   render();
 });
 
@@ -96,19 +83,19 @@ for (const button of buttons) {
   button.addEventListener("pointerdown", event => {
     if (event.button !== 0) return;
     button.setPointerCapture(event.pointerId);
-    row(value);
+    move(value);
   });
   button.addEventListener("lostpointercapture", () => {
     if (direction === value) direction = 0;
   });
   button.addEventListener("pointercancel", () => {
     stop();
-    line = Number(cast);
+    route.settle?.();
     render();
   });
   button.addEventListener("click", event => {
     if (!event.detail) {
-      row(value);
+      move(value);
       if (!motion.matches) speed = value;
       direction = 0;
     }
@@ -123,17 +110,18 @@ window.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (arrow(event)) {
     event.preventDefault();
-    if (!event.repeat) row(arrow(event));
+    if (!event.repeat) move(arrow(event));
   } else if (event.key === " " && !event.target.matches("button, input")) {
     event.preventDefault();
-    if (!event.repeat) toggleCast();
+    if (!event.repeat) act();
   }
 });
 window.addEventListener("keyup", event => {
   if (direction === arrow(event)) direction = 0;
 });
 
-const soundKey = "wander.sound";
+tracks.forEach(track => { track.volume = .35; });
+const soundKey = route.soundKey;
 try {
   sound.checked = localStorage.getItem(soundKey) === "on";
 } catch {
@@ -157,22 +145,18 @@ sound.addEventListener("change", () => {
 async function playSound() {
   if (!sound.checked || !tracks[0].paused) return;
   try {
-    await Promise.all(Array.from(tracks, track => {
-      track.volume = .35;
-      return track.play();
-    }));
+    await Promise.all(Array.from(tracks, track => track.play()));
   } catch (error) {
     if (error.name !== "AbortError") {
-      sound.checked = false;
       silence();
-      description.textContent = "Lake sounds unavailable.";
+      description.textContent = route.soundError;
     }
   }
 }
 
 function pause() {
   stop();
-  line = Number(cast);
+  route.settle?.();
   silence();
   render();
 }
@@ -184,9 +168,7 @@ document.addEventListener("visibilitychange", () => {
 
 function instructions() {
   stop();
-  document.querySelector("#help").textContent = motion.matches
-    ? "Tap ← or → for a still view. Space casts or retrieves."
-    : "Hold ← or → to row. Press Space to cast or retrieve.";
+  document.querySelector("#help").textContent = motion.matches ? route.stillHelp : route.help;
   render();
 }
 motion.addEventListener("change", instructions);

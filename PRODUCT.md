@@ -16,7 +16,7 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander opens Still Waters, a looping mountain lake where visitors can row, fish or simply sit. Daylight fades with distance travelled. Reduced motion turns the journey into eight described still views.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander offers a choice of journeys. In Still Waters, visitors can row, fish or simply sit on a looping mountain lake. Daylight fades with distance travelled. In The Last Lantern, visitors walk through a sleeping village to an overlook. Lighting roadside lanterns is optional. They stay lit on the walk back until the visitor starts a fresh walk. Reduced motion offers eight described still views on the lake and thirteen in the village.
 
 ## Choosing a break
 
@@ -30,6 +30,8 @@ Give every activity a direct Back home link in its header. Keep Start breathing 
 | Be creative | Draw, Compose |
 | Clear my head | Release, Observe |
 | Background ambience | Listen |
+
+The Wander shortcut opens the illustrated journey chooser. Switch off links to each available journey. Keep each journey’s sound preference independent.
 
 Surprise me gives each distinct destination an equal chance and opens its ordinary entry screen. It never starts a timer or sound. Keep direct links available without JavaScript.
 
