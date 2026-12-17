@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, or row across a mountain lake.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake or carry a lantern through a sleeping village.
 
 From the repo root, start a local static server.
 
@@ -8,7 +8,7 @@ From the repo root, start a local static server.
 python3 -m http.server 8000
 ```
 
-Open [the home page](http://localhost:8000/), [Breathe](http://localhost:8000/breathe/), [Listen](http://localhost:8000/listen/), [Draw](http://localhost:8000/draw/), or [Wander · Still Waters](http://localhost:8000/wander/). The site uses static HTML, CSS, and JavaScript.
+Open [the home page](http://localhost:8000/), [Breathe](http://localhost:8000/breathe/), [Listen](http://localhost:8000/listen/), [Draw](http://localhost:8000/draw/), or [Wander](http://localhost:8000/wander/journeys/). The site uses static HTML, CSS, and JavaScript.
 
 Run the regression tests with `node --test`.
 
@@ -18,10 +18,24 @@ The homepage groups activities by mood. **Start breathing** opens the ready scre
 
 When adding a destination, put its relative directory link (for example, `./wander/`) in the appropriate mood section in `index.html`. Add a group when its first activity ships. The links supply the random pool in `home.js`. Update `tests/home.test.cjs` and run `node --test` to check the groups and verify each linked directory has an entry page.
 
-## Still Waters
+## Wander
+
+The [illustrated chooser](http://localhost:8000/wander/journeys/) opens from Wander in the homepage header and from either journey’s title. **Switch off** links directly to the journeys. Surprise me samples each journey once and skips the chooser. All links work without JavaScript. The journeys themselves require JavaScript.
+
+For each new journey, add one illustrated link to `wander/journeys/index.html` and one destination under Switch off. The gallery wraps automatically. Keep existing directory URLs stable. Load `wander/canvas.js`, the scene script, then `wander/journey.js`. The scene supplies its own route, captions, actions and sound preference key. The controller handles movement, input, motion preferences, resize and audio lifecycle.
+
+### [Still Waters](http://localhost:8000/wander/)
 
 Hold either arrow key or press and hold an on-screen arrow to row. Release to drift to a stop. Space or **Cast a line** stops the boat to fish. Cast again or row to retrieve the line. The speaker toggles water and reed sounds. Sound starts off. This browser remembers your choice when local storage is available. Leaving the window pauses sound and stops rowing. If enabled, sound resumes when you row or cast again.
 
 A circuit takes about three minutes and twenty seconds at full speed. Row either way, linger as long as you like, continue at dusk or choose **Return to dawn**. With reduced motion enabled on your device, each arrow press shows one still view and a short description.
 
 For a browser check, open `/wander/` directly and from home. Reverse while fishing, switch tabs mid-stroke and check that sound and rowing stop. Try the touch controls in both orientations. With reduced motion enabled, step through eight views in each direction and check the loop, dusk and reset.
+
+### [The Last Lantern](http://localhost:8000/wander/the-last-lantern/)
+
+Hold ← or → on the keyboard or screen to walk. Release to slow down. A ring marks the nearest unlit lantern in reach. Press Space or choose **Light left** or **Light right** to light just that one. You can leave every lantern dark. A continuous walk takes about three minutes and twenty seconds. At the overlook, linger, walk back or choose **Start again**. Lights last for this walk, including the return trip. A restart or reload clears them.
+
+The speaker controls wind, crickets and distant chimes independently of Still Waters. After a reload, a saved on choice waits for movement or a lighting action. Reduced motion gives 13 captioned views, one per arrow press.
+
+For a browser check, open the direct link and try both directions from the chooser and homepage. Light one of the first two lanterns, walk away, then return to verify only that one glows. Start again and reach the overlook without lighting anything. Check the bridge, bamboo and shrine in both orientations. Try holding and cancelling a touch, switching tabs while walking, reloading with sound on and off, and stepping back from the overlook with reduced motion.

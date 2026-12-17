@@ -14,7 +14,13 @@ Listen pairs twelve illustrated sound layers with six presets. Each woodblock-st
 
 Draw sizes the canvas to the initial screen, then keeps its proportions so resizing preserves existing strokes. Draw opens with a butterfly made using the brush. The first stroke replaces this preview. Spring-driven strands follow each gesture in one of six colors. Mirror reflects across the center line and rotation repeats each stroke around the canvas center. Undo retains up to five changes, including clears. PNG exports include the dark ground and omit guides. The keyboard cursor fills in when marking is enabled.
 
-Wander opens directly on Still Waters. The original boat mark in `assets/wander.svg` leads from the homepage to a full-screen lake. Local canvas paths in `wander/lake.js` echo the rider, pine silhouettes and vermilion sun of `assets/lake.webp`. Hills move more slowly than the shore, with reflections below and reeds close to the viewer. The title sits in the open sky and the controls on dark water. At dusk, lanterns flank each landmark and cast broken reflections on the water. Casting lifts the rod and sends the float out in an arc. Retrieval reverses the movement. The scene rests between actions. A still view and caption at each landmark replace continuous movement for reduced motion.
+## Wander
+
+The boat mark in `assets/wander.svg` leads to `wander/journeys/`. Pair each journey’s title and a vermilion arrow with a wide local print on warm paper. The two WebP prints in that directory are crops of the original canvases. Use a single link for the image, title and short invitation. The grid wraps to accommodate more journeys. Keep a Wander journeys link above each scene title and Back home in the header.
+
+Still Waters keeps its direct URL at `wander/`. Local canvas paths in `wander/lake.js` echo the rider, pine silhouettes and vermilion sun of `assets/lake.webp`. Hills move more slowly than the shore, with reflections below and reeds close to the viewer. The title sits in the open sky and the controls on dark water. At dusk, lanterns flank each landmark and cast broken reflections on the water. Casting lifts the rod and sends the float out in an arc. Retrieval reverses the movement. The scene rests between actions. A still view and caption at each landmark replace continuous movement for reduced motion.
+
+The Last Lantern uses original canvas paths in `wander/the-last-lantern/village.js`. The moon, mountain ridges, distant windows, roadside buildings and foreground grasses move at different rates. A vermilion scarf and a warm hand lantern distinguish the walker. A pale ring and a directional button name identify one reachable lantern, with the right one preferred at equal distances. Windows brighten, cats lift their heads and chimes swing as the walker approaches. The scene rests when movement stops. Reduced motion steps between captioned views, including the overlook.
 
 ## Sound control
 
@@ -23,6 +29,8 @@ Use the speaker toggle in `wander/index.html` and `wander/lake.css` for optional
 ## Audio provenance
 
 Still Waters pairs Listen’s local River (`listen/audio/river.mp3`) and Soft wind (`listen/audio/wind.mp3`) loops for water and rustling reeds. Both loops are opt-in and use the CC0 sources below.
+
+The Last Lantern uses Listen’s CC0 Crickets and Soft wind loops and an original eight-second chime loop in `wander/the-last-lantern/chimes.mp3`. The chimes are synthesized from decaying sine tones with detuned and inharmonic partials. They contain no external samples. Their volume rises near the eaves, bamboo and shrine.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 

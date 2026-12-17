@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152e40">
+  <title>The Last Lantern · Wander · Zen Center</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../lake.css">
+  <script defer src="../canvas.js"></script>
+  <script defer src="village.js"></script>
+  <script defer src="../journey.js"></script>
+</head>
+<body class="night">
+  <header class="site-header frame">
+    <a class="wordmark" href="../../"><span class="mark" aria-hidden="true"></span>Zen Center</a>
+    <a href="../../">← Back home</a>
+  </header>
+  <main>
+    <canvas aria-hidden="true"></canvas>
+    <div class="title">
+      <a href="../journeys/">Wander journeys</a>
+      <h1>The Last <em>Lantern</em></h1>
+    </div>
+    <div class="dock">
+      <p role="status"></p>
+      <div class="session-controls">
+        <button class="button secondary" data-row="-1" aria-label="Walk left">←</button>
+        <button class="button primary" id="action">Light</button>
+        <button class="button secondary" data-row="1" aria-label="Walk right">→</button>
+      </div>
+      <p id="help">Hold ← or → to walk. Space lights a lantern.</p>
+      <div class="options">
+        <label class="speaker" title="Crickets, wind and chimes">
+          <input type="checkbox" aria-label="Crickets, wind and chimes" autocomplete="off">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+            <path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg>
+        </label>
+        <button id="reset">Start again</button>
+      </div>
+      <audio loop preload="none" src="../../listen/audio/crickets.mp3"></audio>
+      <audio loop preload="none" src="../../listen/audio/wind.mp3"></audio>
+      <audio id="chimes" loop preload="none" src="chimes.mp3"></audio>
+    </div>
+  </main>
+</body>
+</html>
