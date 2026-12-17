@@ -26,6 +26,10 @@ Above the Clouds uses original canvas artwork in `wander/above-the-clouds/sky.js
 
 The balloon eases into its altitude limits. Kites, birds and other balloons appear higher up. Waterfalls and bridges emerge below. Keep the arrows on either side of Pause, with wind and Return to sunrise below. Reduced motion replaces Pause with Next view and keeps altitude controls available.
 
+Autumn Ride uses original canvas paths in `wander/autumn-ride/ride.js`. Vermilion maples and a low sun frame the cyclist against hazy ridges, tiled farmhouses and golden paddies. The hills recede slowly while rice, scattered leaves and foreground grasses pass closer to the rider. The river interrupts the grasses at each wooden bridge. The chooser print in `wander/journeys/autumn.webp` is a crop of the opening canvas.
+
+Signed road distance turns the wheels and drives the pedals at half the wheel rate. The rider’s feet follow the crank through reversals. Bell marks appear at the handlebar even with sound off. Reduced motion keeps the marks still and steps between captioned landmarks.
+
 ## Sound control
 
 Use the speaker toggle in `wander/index.html` and `wander/lake.css` for optional sound. Place it beside the secondary controls. Show a speaker with a cross when off and sound waves when enabled. The icon reflects the visitor’s choice even while playback is paused. Use a native checkbox with an accessible name describing the sound, a tooltip, visible keyboard focus and a touch target of at least 44 × 44 CSS pixels. Follow [Sound preferences](PRODUCT.md#sound-preferences) for playback and storage.
@@ -37,6 +41,8 @@ Still Waters pairs Listen’s local River (`listen/audio/river.mp3`) and Soft wi
 The Last Lantern uses Listen’s CC0 Crickets and Soft wind loops and an original eight-second chime loop in `wander/the-last-lantern/chimes.mp3`. The chimes are synthesized from decaying sine tones with detuned and inharmonic partials. They contain no external samples. Their volume rises near the eaves, bamboo and shrine.
 
 Above the Clouds reuses Listen’s local Soft wind loop (`listen/audio/wind.mp3`, CC0, Nox_Sound). The flight starts silently even with a saved preference. Pause stops the wind without changing the preference.
+
+Autumn Ride synthesizes its own audio locally in `wander/autumn-ride/ride.js` using Web Audio. Two low-pass filters soften the rolling sound of tyres on gravel. A short fade at each end keeps the loop quiet at the join. Short decaying pairs of low sine tones give the wooden boards a soft, hollow knock. Speed controls level and the rate of the knocks, with a crossfade at each bridge end. Both loops stop at rest. Two closely spaced tones and a higher partial form a single bell strike. These sounds use no recordings or external samples.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 

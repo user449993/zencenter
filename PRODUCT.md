@@ -16,9 +16,9 @@ People who want a short, quiet break after work.
 
 ## Product Purpose
 
-Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander offers a choice of journeys. In Still Waters, visitors can row, fish or simply sit on a looping mountain lake. Daylight fades with distance travelled. In The Last Lantern, visitors walk through a sleeping village to an overlook. Lighting roadside lanterns is optional. They stay lit on the walk back until the visitor starts a fresh walk. In Above the Clouds, a balloon drifts forward automatically. Visitors can change altitude to find different sights or pause to linger. Leaving the window pauses the flight until the visitor resumes it.
+Give visitors one place to choose a simple activity and unwind for a few minutes. Breathe defaults to one minute and lets visitors adjust duration and rhythm. Listen blends twelve ambient sounds in six presets or a custom mix. Draw turns gestures into layered ribbons of color. Wander offers a choice of journeys. In Still Waters, visitors can row, fish or simply sit on a looping mountain lake. Daylight fades with distance travelled. In The Last Lantern, visitors walk through a sleeping village to an overlook. Lighting roadside lanterns is optional. They stay lit on the walk back until the visitor starts a fresh walk. In Above the Clouds, a balloon drifts forward automatically. Visitors can change altitude to find different sights or pause to linger. Leaving the window pauses the flight until the visitor resumes it. In Autumn Ride, visitors pedal either way through rice fields and across two wooden bridges. They can coast to a stop anywhere or ring the bicycle bell.
 
-Reduced motion offers eight described still views on the lake, thirteen in the village and eight at each of three altitudes in the balloon.
+Reduced motion offers eight described still views on the lake, thirteen in the village eight at each of three altitudes in the balloon and twelve on the bicycle.
 
 ## Choosing a break
 
@@ -39,7 +39,7 @@ Surprise me gives each distinct destination an equal chance and opens its ordina
 
 ## Capabilities and Constraints
 
-Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Listen and Wander use recordings released under CC0. Leave out activities that require third-party permission.
+Activities work on desktop and phones. Starting a session needs no account or browser permission. Use original copy and visuals. Recordings in Listen and Wander are released under CC0. Wander also uses original synthesized sounds. Leave out activities that require third-party permission.
 
 ## Sound preferences
 

@@ -26,10 +26,23 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     "lake.js": "position, distance, speed, line",
     "the-last-lantern/village.js": "position, speed, target: target(), lit: [...lit]",
     "above-the-clouds/sky.js": "position, speed, altitude",
+    "autumn-ride/ride.js": "position, speed, wheel, ring",
   }[sceneFile];
   const motion = { ...window, matches: still };
-  runInNewContext(code + `\nfunction paint(altitude) { record({${snapshot}}); }`, {
+  const voices = [];
+  function recordVoice(kind) {
+    const track = {
+      kind,
+      gain: { setTargetAtTime(value) { this.value = value; } },
+      source: { playbackRate: {}, stop() { this.stopped = true; } },
+    };
+    voices.push(track);
+    return track;
+  }
+  runInNewContext(code + `\nfunction voice(kind) { return recordVoice(kind); }\nfunction paint(altitude) { record({${snapshot}}); }`, {
     Path2D: class {},
+    AudioContext: class { resume() { return audio.play(); } },
+    recordVoice,
     record(value) { scene = structuredClone(value); },
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
     window, document, canvas: { clientWidth: 1080, clientHeight: 800 }, matchMedia: () => motion,
@@ -39,7 +52,7 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     cancelAnimationFrame() { frame = undefined; },
   });
   return {
-    window, document, motion, elements, audio, pending: () => !!frame,
+    window, document, motion, elements, audio, voices, pending: () => !!frame,
     read: () => scene,
     press: (key, repeat = false) => window.keydown({ key, repeat, target: { matches: () => false }, preventDefault() {} }),
     advance(count, fps) {
@@ -352,4 +365,133 @@ test("failed wind playback leaves the balloon flying and allows retry without st
   toggle.change();
   assert.equal(sky.audio.paused, false);
   assert.doesNotMatch(sky.elements["[role=status]"].textContent, /unavailable/);
+});
+
+function ride(still = false, storage) {
+  return journey(still, storage, "autumn-ride/ride.js");
+}
+
+test("pedalling turns the wheels by signed travel through the seam and coasts to rest", () => {
+  for (const fps of [30,60,144]) {
+    const bike = ride();
+    bike.press("ArrowLeft");
+    bike.advance(fps, fps);
+    bike.window.keyup({ key: "ArrowLeft" });
+    bike.advance(Math.floor(fps/4), fps);
+    assert.ok(bike.read().speed < 0 && bike.read().speed > -1);
+    bike.advance(fps, fps);
+    assert.ok(Math.abs(bike.read().position - 14328) < 1e-6);
+    assert.ok(Math.abs(bike.read().wheel + 72/27) < 1e-6);
+    bike.press("ArrowRight");
+    bike.advance(fps, fps);
+    bike.window.keyup({ key: "ArrowRight" });
+    bike.advance(fps, fps);
+    assert.ok(Math.abs(bike.read().wheel) < 1e-6);
+    assert.equal(bike.pending(), false);
+    assert.equal(bike.voices.length, 0);
+  }
+});
+
+test("both bridge decks crossfade in both directions and braking silences both surfaces", () => {
+  for (const key of ["ArrowLeft","ArrowRight"]) {
+    const bike = ride(false, new Map([["wander.autumn.sound","on"]]));
+    assert.equal(bike.voices.length, 0);
+    bike.press(key);
+    bike.advance(10,10);
+    const [gravel, wood] = bike.voices;
+    assert.equal(gravel.gain.value,1);
+    let crossings = 0;
+    let onDeck = false;
+    let blends = 0;
+    for (let i=0;i<2000;i++) {
+      bike.advance(1,10);
+      if (wood.gain.value===1 && !onDeck) crossings++;
+      onDeck = wood.gain.value===1;
+      if (wood.gain.value>0 && wood.gain.value<1) blends++;
+      assert.equal(wood.gain.value+gravel.gain.value,1);
+    }
+    assert.equal(crossings,2);
+    assert.ok(blends>40);
+    bike.window.keyup({key});
+    bike.advance(2,10);
+    assert.ok(gravel.gain.value>0 && gravel.gain.value<1);
+    bike.advance(5,10);
+    assert.ok(gravel.source.stopped && wood.source.stopped);
+    assert.equal(bike.pending(),false);
+  }
+});
+
+test("one bell per press, visible even in silence, with an independent preference", () => {
+  const storage = new Map([["wander.sound","on"]]);
+  const bike = ride(false,storage);
+  bike.press(" ");
+  assert.equal(bike.read().ring,1);
+  assert.equal(bike.voices.length,0);
+  bike.elements.input.checked = true;
+  bike.elements.input.change();
+  bike.press(" ");
+  bike.advance(4,10);
+  bike.press(" ",true);
+  assert.ok(bike.read().ring<1);
+  bike.advance(5,10);
+  assert.equal(bike.pending(),false);
+  assert.deepEqual(bike.voices.map(v=>v.kind),["bell"]);
+  const next = ride(false,storage);
+  assert.equal(next.elements.input.checked,true);
+  assert.equal(next.voices.length,0);
+  next.elements["#action"].click();
+  next.elements.input.checked = false;
+  next.elements.input.change();
+  assert.ok(next.voices[0].source.stopped);
+  assert.equal(ride(false,storage).elements.input.checked,false);
+  assert.equal(storage.get("wander.sound"),"on");
+});
+
+test("still ride wraps through twelve descriptions and shows the bell without animation", () => {
+  const bike = ride(true);
+  const captions = new Set();
+  for (let i=0;i<12;i++) {
+    bike.press("ArrowLeft");
+    bike.press("ArrowLeft",true);
+    captions.add(bike.elements["[role=status]"].textContent);
+  }
+  assert.equal(captions.size,12);
+  assert.equal(bike.read().position,0);
+  bike.press(" ");
+  assert.match(bike.elements["[role=status]"].textContent,/Ding/);
+  bike.press("ArrowRight");
+  assert.equal(bike.read().ring,0);
+  assert.equal(bike.pending(),false);
+  bike.elements["#reset"].click();
+  assert.equal(bike.read().position,0);
+});
+
+test("leaving or resetting a ride cancels ringing, pedalling and sound without storage", () => {
+  const bike = ride(false,null);
+  bike.elements.input.checked = true;
+  bike.elements.input.change();
+  for (const leave of [bike.window.blur,bike.window.pagehide,bike.elements["#reset"].click,
+    () => { bike.document.hidden = true; bike.document.visibilitychange(); }]) {
+    bike.press("ArrowRight");
+    bike.advance(4,10);
+    bike.press(" ");
+    leave();
+    assert.equal(bike.pending(),false);
+    assert.equal(bike.read().speed,0);
+    assert.equal(bike.read().ring,0);
+    assert.ok(bike.voices.every(track=>track.source.stopped));
+  }
+});
+
+test("failed ride audio stops both loops and leaves the bike and visual bell usable", async () => {
+  const bike = ride(false,new Map([["wander.autumn.sound","on"]]));
+  bike.audio.play = () => Promise.reject(new Error("blocked"));
+  bike.press("ArrowRight");
+  await new Promise(resolve => setImmediate(resolve));
+  bike.advance(10,10);
+  assert.match(bike.elements["[role=status]"].textContent,/unavailable/);
+  assert.ok(bike.voices.every(track=>track.source.stopped));
+  assert.ok(bike.read().position>0);
+  bike.press(" ");
+  assert.equal(bike.read().ring,1);
 });
