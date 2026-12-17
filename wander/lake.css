@@ -48,7 +48,7 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
 .speaker:has(:focus-visible) { outline: 2px solid currentColor; border-radius: 50%; }
 .speaker:hover, .speaker input:checked + svg { color: var(--apricot); }
 .speaker input:checked + svg .muted, .speaker input:not(:checked) + svg .waves { display: none; }
-#reset { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+#reset, #pause { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
 @media (max-height: 48rem) {
   .site-header { min-height: 4rem; }
   .dock { padding-bottom: 0; }
@@ -114,4 +114,20 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
   .ride { min-height: 100dvh; }
   .ride .dock { padding-top: .5rem; }
   .ride .dock p { margin: .25rem auto; }
+}
+
+.train [data-row]:disabled { opacity: .5; cursor: default; }
+.train .title a { white-space: nowrap; }
+.train .dock { padding-top: .5rem; }
+.train .options { gap: 1rem; }
+.train #pause { min-width: 4.5rem; }
+@media (max-height: 48rem) {
+  .train .site-header { min-height: 3rem; }
+  .train .dock p { margin: .25rem auto; }
+}
+@media (orientation: landscape) {
+  .train { min-height: max(100dvh, 20rem); }
+}
+@media (max-width: 39rem) and (orientation: landscape) {
+  .night.train #action { font-size: .85rem; width: 7.5rem; }
 }

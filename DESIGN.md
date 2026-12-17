@@ -30,6 +30,10 @@ Autumn Ride uses original canvas paths in `wander/autumn-ride/ride.js`. Vermilio
 
 Signed road distance turns the wheels and drives the pedals at half the wheel rate. The rider’s feet follow the crank through reversals. Bell marks appear at the handlebar even with sound off. Reduced motion keeps the marks still and steps between captioned landmarks.
 
+Night Crossing frames the moonlit bay with fixed pine-green curtains, brass ties, a cup and a book on the sleeper carriage sill. The original canvas in `wander/night-crossing/train.js` supplies the crop in `wander/journeys/train.webp`. Ridges, distant roofs, lanterns and trackside signals pass at different rates. Broken bands of reflected light follow the shore. Both tunnels fade gradually into lamplit brickwork.
+
+The sash lifts the rain-speckled glass. Sliding drops meet smaller beads and continue down the pane together. Keep the window button between the speed arrows and give Pause its own place beside the speaker. Pause freezes the sash as well as the landscape. In reduced motion the arrows step between views, the sash changes instantly and Pause disappears.
+
 ## Sound control
 
 Use the speaker toggle in `wander/index.html` and `wander/lake.css` for optional sound. Place it beside the secondary controls. Show a speaker with a cross when off and sound waves when enabled. The icon reflects the visitor’s choice even while playback is paused. Use a native checkbox with an accessible name describing the sound, a tooltip, visible keyboard focus and a touch target of at least 44 × 44 CSS pixels. Follow [Sound preferences](PRODUCT.md#sound-preferences) for playback and storage.
@@ -43,6 +47,8 @@ The Last Lantern uses Listen’s CC0 Crickets and Soft wind loops and an origina
 Above the Clouds reuses Listen’s local Soft wind loop (`listen/audio/wind.mp3`, CC0, Nox_Sound). The flight starts silently even with a saved preference. Pause stops the wind without changing the preference.
 
 Autumn Ride synthesizes its own audio locally in `wander/autumn-ride/ride.js` using Web Audio. Two low-pass filters soften the rolling sound of tyres on gravel. A short fade at each end keeps the loop quiet at the join. Short decaying pairs of low sine tones give the wooden boards a soft, hollow knock. Speed controls level and the rate of the knocks, with a crossfade at each bridge end. Both loops stop at rest. Two closely spaced tones and a higher partial form a single bell strike. These sounds use no recordings or external samples.
+
+Night Crossing pairs Listen’s CC0 Light Rain (`listen/audio/rain-light.mp3`, soundrecorder7) and Soft wind (`listen/audio/wind.mp3`, Nox_Sound) with an original twelve-second loop in `wander/night-crossing/wheels.mp3`. The wheel track combines low-pass filtered noise with pairs of short, softened sine tones at about 71, 124 and 212 Hz. It contains no external samples. The sash blends all three levels. Tunnels soften the rain and wind, and the wheel level rises with speed.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 

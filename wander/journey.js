@@ -76,13 +76,18 @@ function move(value) {
   animate();
 }
 
+function togglePause() {
+  if (!paused) return pause();
+  paused = false;
+  animate();
+}
+
+route.pauseButton?.addEventListener("click", togglePause);
+
 function act() {
-  if (route.automatic && !motion.matches) {
-    if (!paused) return pause();
-    paused = false;
-  } else {
-    route.action();
-  }
+  if (route.automatic && !route.pauseButton && !motion.matches) return togglePause();
+  if (paused) return;
+  route.action();
   animate(true);
 }
 

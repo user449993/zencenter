@@ -15,10 +15,11 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     play() { this.paused = false; },
     pause() { this.paused = true; },
   };
+  const tracks = sceneFile === "night-crossing/train.js" ? [audio, {...audio}, {...audio}] : [audio];
   const document = {
     ...window,
-    querySelectorAll: selector => selector === "audio" ? [audio] : [],
-    querySelector: selector => elements[selector] = { ...window },
+    querySelectorAll: selector => selector === "audio" ? tracks : [],
+    querySelector: selector => elements[selector] ??= { ...window },
   };
   const files = [sceneFile, "journey.js"];
   const code = files.map(file => readFileSync(path.join(__dirname, "../wander", file), "utf8")).join("\n");
@@ -26,6 +27,7 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     "lake.js": "position, distance, speed, line",
     "the-last-lantern/village.js": "position, speed, target: target(), lit: [...lit]",
     "above-the-clouds/sky.js": "position, speed, altitude",
+    "night-crossing/train.js": "position, setting, cruise, sash, openWindow, paused",
     "autumn-ride/ride.js": "position, speed, wheel, ring",
   }[sceneFile];
   const motion = { ...window, matches: still };
@@ -52,7 +54,7 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     cancelAnimationFrame() { frame = undefined; },
   });
   return {
-    window, document, motion, elements, audio, voices, pending: () => !!frame,
+    window, document, motion, elements, audio, tracks, voices, pending: () => !!frame,
     read: () => scene,
     press: (key, repeat = false) => window.keydown({ key, repeat, target: { matches: () => false }, preventDefault() {} }),
     advance(count, fps) {
@@ -494,4 +496,158 @@ test("failed ride audio stops both loops and leaves the bike and visual bell usa
   assert.ok(bike.read().position>0);
   bike.press(" ");
   assert.equal(bike.read().ring,1);
+});
+
+function train(still = false, storage) {
+  return journey(still, storage, "night-crossing/train.js");
+}
+
+test("unattended train loops through both tunnels in five minutes without starting sound", () => {
+  for (const fps of [10,30]) {
+    const trip = train(false, new Map([["wander.train.sound","on"]]));
+    const opening = trip.elements["[role=status]"].textContent;
+    trip.advance(75*fps,fps);
+    assert.match(trip.elements["[role=status]"].textContent,/tunnel/);
+    trip.advance(150*fps,fps);
+    assert.match(trip.elements["[role=status]"].textContent,/second tunnel/);
+    trip.advance(75*fps+1,fps);
+    assert.ok(Math.abs(trip.read().position-30/fps)<1e-6);
+    assert.equal(trip.elements["[role=status]"].textContent,opening);
+    assert.ok(trip.tracks.every(track=>track.paused));
+    assert.equal(trip.pending(),true);
+  }
+});
+
+test("a tap changes cruise once, holds reach both speed limits and release retains the setting", () => {
+  const trip = train();
+  trip.press("ArrowRight");
+  trip.press("ArrowRight",true);
+  trip.window.keyup({key:"ArrowRight"});
+  trip.advance(10,30);
+  assert.equal(trip.read().setting,3);
+  assert.ok(trip.read().cruise>30 && trip.read().cruise<36);
+  for (const [key,limit] of [["ArrowLeft",18],["ArrowRight",42]]) {
+    trip.press(key);
+    trip.advance(120,10);
+    trip.window.keyup({key});
+    trip.advance(20,10);
+    assert.ok(Math.abs(trip.read().cruise-limit)<1e-5);
+  }
+  trip.elements["#reset"].click();
+  assert.equal(trip.read().cruise,30);
+  assert.equal(trip.read().position,0);
+});
+
+test("a tunnel softens the rain and the sash crossfades all three sounds, even on reversal", () => {
+  const trip = train();
+  const levels = () => trip.tracks.map(track=>track.volume);
+  const outside = levels();
+  trip.advance(750,10);
+  const closed = levels();
+  assert.ok(closed[0]<outside[0] && closed[1]>outside[1]);
+  trip.press(" ");
+  trip.press(" ",true);
+  trip.advance(8,10);
+  const half = levels();
+  trip.elements["#action"].click();
+  trip.advance(4,10);
+  assert.ok(trip.read().sash>0 && trip.read().sash<.5);
+  trip.press(" ");
+  trip.advance(20,10);
+  assert.equal(trip.read().sash,1);
+  levels().forEach((value,i)=>assert.ok(value>half[i] && half[i]>closed[i] && value<1));
+  assert.ok(trip.tracks.every(track=>track.paused));
+});
+
+test("pause, blur, hide and page exit freeze a moving sash and silence every track until Resume", () => {
+  const trip = train(false,new Map([["wander.train.sound","on"]]));
+  const pause = trip.elements["#pause"];
+  for (const leave of [pause.click,trip.window.blur,trip.window.pagehide,
+    () => { trip.document.hidden = true; trip.document.visibilitychange(); }]) {
+    trip.elements["#reset"].click();
+    trip.press("ArrowLeft");
+    trip.press(" ");
+    trip.advance(7,10);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+    leave();
+    const frozen = trip.read();
+    assert.ok(frozen.paused && frozen.sash>0 && frozen.sash<1);
+    assert.equal(pause.textContent,"Resume");
+    assert.ok(trip.tracks.every(track=>track.paused));
+    trip.document.hidden = false;
+    trip.document.visibilitychange();
+    trip.press(" ");
+    trip.press("ArrowRight");
+    trip.advance(50,10);
+    assert.deepEqual(trip.read(),frozen);
+    assert.equal(trip.pending(),false);
+    pause.click();
+    trip.advance(20,10);
+    assert.equal(trip.read().sash,1);
+    assert.equal(trip.read().setting,1);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+  }
+  pause.click();
+  trip.elements["#reset"].click();
+  assert.equal(trip.pending(),false);
+  assert.equal(trip.read().sash,0);
+});
+
+test("reduced motion steps both ways, changes the sash instantly and never schedules a frame", () => {
+  const trip = train(true);
+  assert.equal(trip.elements["#pause"].hidden,true);
+  const captions = new Set();
+  for (let i=0;i<12;i++) {
+    trip.press("ArrowLeft");
+    trip.press("ArrowLeft",true);
+    captions.add(trip.elements["[role=status]"].textContent);
+  }
+  assert.equal(captions.size,12);
+  assert.equal(trip.read().position,0);
+  trip.press("ArrowRight");
+  assert.equal(trip.read().position,750);
+  trip.press(" ");
+  assert.equal(trip.read().sash,1);
+  assert.match(trip.elements["[role=status]"].textContent,/Window open/);
+  assert.equal(trip.pending(),false);
+  trip.motion.matches = false;
+  trip.motion.change();
+  assert.equal(trip.pending(),true);
+  trip.motion.matches = true;
+  trip.motion.change();
+  assert.equal(trip.pending(),false);
+});
+
+test("train sound is independent, persists on and off, and recovers from blocked playback", async () => {
+  const storage = new Map([["wander.clouds.sound","on"]]);
+  const trip = train(false,storage);
+  const toggle = trip.elements.input;
+  assert.equal(toggle.checked,false);
+  toggle.checked = true;
+  toggle.change();
+  const next = train(false,storage);
+  assert.equal(next.elements.input.checked,true);
+  assert.ok(next.tracks.every(track=>track.paused));
+  next.press(" ");
+  assert.ok(next.tracks.every(track=>!track.paused));
+  next.elements.input.checked = false;
+  next.elements.input.change();
+  assert.equal(train(false,storage).elements.input.checked,false);
+  assert.equal(storage.get("wander.clouds.sound"),"on");
+  const blocked = train(false,null);
+  const play = blocked.tracks[1].play;
+  blocked.tracks[1].play = () => Promise.reject(new Error("blocked"));
+  blocked.elements.input.checked = true;
+  blocked.elements.input.change();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(blocked.tracks.every(track=>track.paused));
+  assert.match(blocked.elements["[role=status]"].textContent,/unavailable/);
+  blocked.advance(1,10);
+  assert.ok(blocked.read().position>0);
+  blocked.tracks[1].play = play;
+  blocked.elements.input.checked = false;
+  blocked.elements.input.change();
+  blocked.elements.input.checked = true;
+  blocked.elements.input.change();
+  assert.ok(blocked.tracks.every(track=>!track.paused));
 });
