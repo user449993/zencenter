@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds, cycle through autumn fields or watch the moon from a sleeper train.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds, cycle through autumn fields, watch the moon from a sleeper train or follow a folded boat downstream.
 
 From the repo root, start a local static server.
 
@@ -67,3 +67,13 @@ Space or **Open window** raises the sash. Press again to reverse it. The speaker
 **Pause** holds the whole scene, including the rain and a moving window, and stops the sound. Choose **Resume** after pausing or leaving the tab. **Start again** restores the opening view, middle speed and closed window while preserving pause. Reduced motion replaces travel with twelve captioned still views. Use either arrow to step and Space to change the window instantly. You can explore still views while the train is paused. When you turn reduced motion off again, choose **Resume** to continue a paused ride.
 
 For a browser check, visit the direct link and both choosers. Let the train complete a silent loop, hold each speed control to its limit and release. Open and close the window in each tunnel with sound enabled. Pause mid-lift, switch tabs and resume. Cancel a touch, rotate the phone and check both orientations. Try both saved sound settings after reload and step through the still views in both directions.
+
+### [A Little Paper Boat](http://localhost:8765/wander/a-little-paper-boat/)
+
+Leave the boat to follow the current or hold ← or → on the keyboard or screen to steer. Release to coast sideways to a stop. The current carries the boat clear of mossy stones and over three small drops. The blossom bend returns after five minutes.
+
+Space or **Pause** holds the scene and silences the river. Choose **Resume** after a pause or a switch to another tab. **Start again** centres the boat at the opening bend and keeps a paused trip paused. The speaker remembers its own river setting. After a reload, enabled sound waits for steering or Resume.
+
+With reduced motion, use ← or → to step through twelve captioned still views. Space or **Next view** moves downstream one bend at a time.
+
+For a browser check, open the direct link, Switch off and the illustrated chooser. Let the boat drift for a circuit, then hold each direction past the rocks and through the join. Try reversing, cancelling a touch, rotating the phone and switching tabs during a drop. Check both saved sound settings, pause and reset, then step through the still views in both directions.

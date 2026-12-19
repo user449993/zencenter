@@ -71,40 +71,40 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
 .night { color: var(--paper); }
 .night .mark { filter: brightness(0) invert(96%); }
 .night .dock { background: linear-gradient(transparent, #081c2be8 38%, #081c2b); }
-:is(.night, .flight, .ride) #action:disabled { background: #394953; color: #efe7d9; cursor: default; }
-:is(.night, .flight, .ride) h1 { font-size: clamp(2.15rem, min(8vw, 8svh), 5.5rem); }
+:is(.night, .flight, .ride, .stream) #action:disabled { background: #394953; color: #efe7d9; cursor: default; }
+:is(.night, .flight, .ride, .stream) h1 { font-size: clamp(2.15rem, min(8vw, 8svh), 5.5rem); }
 @media (max-height: 40rem) {
-  :is(.night, .flight, .ride) .site-header { min-height: 3rem; }
-  :is(.night, .flight, .ride) h1 { font-size: 1.8rem; }
-  :is(.night, .flight, .ride) .title a { min-height: 44px; margin: 0; }
+  :is(.night, .flight, .ride, .stream) .site-header { min-height: 3rem; }
+  :is(.night, .flight, .ride, .stream) h1 { font-size: 1.8rem; }
+  :is(.night, .flight, .ride, .stream) .title a { min-height: 44px; margin: 0; }
 }
 @media (max-height: 33rem) and (orientation: landscape) {
-  :is(.night, .flight, .ride) h1 { font-size: min(4vw, 1.8rem); }
-  :is(.night, .flight, .ride) .title a { top: 1.5rem; }
+  :is(.night, .flight, .ride, .stream) h1 { font-size: min(4vw, 1.8rem); }
+  :is(.night, .flight, .ride, .stream) .title a { top: 1.5rem; }
 }
 .night .title { text-shadow: 0 1px 5px #102339; }
-:is(.night, .flight, .ride) [role=status] { min-height: 2em; display: grid; align-content: end; }
+:is(.night, .flight, .ride, .stream) [role=status] { min-height: 2em; display: grid; align-content: end; }
 @media (max-height: 40rem) and (orientation: portrait) {
-  :is(.night, .flight, .ride) { min-height: max(100dvh, 35rem); }
-  :is(.night, .flight, .ride) .dock { padding-top: .5rem; }
-  :is(.night, .flight, .ride) .dock p { margin: .25rem auto; }
+  :is(.night, .flight, .ride, .stream) { min-height: max(100dvh, 35rem); }
+  :is(.night, .flight, .ride, .stream) .dock { padding-top: .5rem; }
+  :is(.night, .flight, .ride, .stream) .dock p { margin: .25rem auto; }
 }
 @media (max-width: 39rem) and (orientation: landscape) {
-  :is(.night, .flight, .ride) .wordmark { font-size: 1rem; }
-  :is(.night, .flight, .ride) .site-header { font-size: .85rem; }
-  :is(.night, .flight, .ride) .dock { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
-  :is(.night, .flight, .ride) .dock p { font-size: .75rem; }
-  :is(.night, .flight, .ride) .dock [role=status] { font-size: .95rem; }
-  :is(.night, .flight, .ride) #action { width: 7rem; }
-  :is(.night, .flight, .ride) [data-row] { width: 44px; }
+  :is(.night, .flight, .ride, .stream) .wordmark { font-size: 1rem; }
+  :is(.night, .flight, .ride, .stream) .site-header { font-size: .85rem; }
+  :is(.night, .flight, .ride, .stream) .dock { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
+  :is(.night, .flight, .ride, .stream) .dock p { font-size: .75rem; }
+  :is(.night, .flight, .ride, .stream) .dock [role=status] { font-size: .95rem; }
+  :is(.night, .flight, .ride, .stream) #action { width: 7rem; }
+  :is(.night, .flight, .ride, .stream) [data-row] { width: 44px; }
 }
 @media (max-height: 21rem) and (orientation: landscape) {
-  :is(.night, .flight, .ride) { min-height: max(100dvh, 20rem); }
-  :is(.night, .flight, .ride) .dock { padding-block: .5rem 0; row-gap: 0; }
+  :is(.night, .flight, .ride, .stream) { min-height: max(100dvh, 20rem); }
+  :is(.night, .flight, .ride, .stream) .dock { padding-block: .5rem 0; row-gap: 0; }
 }
 
-.flight [data-row]:disabled { opacity: .5; cursor: default; }
-.flight .dock { background: linear-gradient(transparent, #092523eb 33%, var(--deep-slate)); }
+:is(.flight, .stream) [data-row]:disabled { opacity: .5; cursor: default; }
+:is(.flight, .stream) .dock { background: linear-gradient(transparent, #092523eb 33%, var(--deep-slate)); }
 
 .ride .title a { white-space: nowrap; }
 @media (max-height: 48rem) {
@@ -140,4 +140,15 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
 }
 @media (max-height: 33rem) and (max-width: 33rem) and (orientation: landscape) {
   .train canvas { max-height: calc((100% - 8rem) / .74); }
+}
+
+.stream { background: var(--paper); }
+.stream .title a { white-space: nowrap; }
+@media (max-height: 48rem) {
+  .stream .site-header { min-height: 3rem; }
+  .stream .dock { padding-top: .5rem; }
+  .stream .dock p { margin: .25rem auto; }
+}
+@media (orientation: landscape) {
+  .stream { min-height: max(100dvh, 20rem); }
 }
