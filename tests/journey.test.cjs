@@ -24,6 +24,7 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
   const files = [sceneFile, "journey.js"];
   const code = files.map(file => readFileSync(path.join(__dirname, "../wander", file), "utf8")).join("\n");
   const snapshot = {
+    "beneath/sea.js": "position, depth, vx, vy, paused, glow: light(180, 0)",
     "lake.js": "position, distance, speed, line",
     "the-last-lantern/village.js": "position, speed, target: target(), lit: [...lit]",
     "above-the-clouds/sky.js": "position, speed, altitude",
@@ -828,4 +829,132 @@ test("releasing the arrow brakes steering while the current continues at the sam
     assert.equal(trip.read().lateral,settled);
     assert.ok(Math.abs(trip.read().position-108)<1e-6);
   }
+});
+
+const swim = (still, storage) => journey(still, storage, "beneath/sea.js");
+
+test("swimming caps diagonal speed, coasts to rest and clears both axes", () => {
+  for (const fps of [10, 60]) {
+    const sea = swim();
+    sea.press("ArrowRight");
+    sea.press("ArrowDown");
+    sea.advance(2*fps, fps);
+    const {position, depth, vx, vy} = sea.read();
+    assert.equal(position, depth);
+    assert.ok(Math.abs(Math.hypot(vx, vy)-48)<.01);
+    sea.window.keyup({key:"ArrowDown"});
+    sea.window.keyup({key:"ArrowRight"});
+    sea.advance(2*fps, fps);
+    assert.ok(sea.read().position>position);
+    assert.equal(sea.read().vx, 0);
+    assert.equal(sea.read().vy, 0);
+    sea.press("ArrowUp");
+    sea.press("ArrowRight");
+    sea.window.blur();
+    assert.ok(!sea.pending());
+    sea.press(" ");
+    sea.advance(fps, fps);
+    assert.equal(sea.read().vx, 0);
+    assert.equal(sea.read().vy, 0);
+  }
+});
+
+test("all four corners stop outward travel and allow immediate reversal", () => {
+  const sea = swim();
+  for (const [horizontal, x] of [["Left",0], ["Right",14400]]) {
+    sea.press("Arrow"+horizontal);
+    for (const [vertical, y] of [["Up",-180], ["Down",180]]) {
+      const key = "Arrow"+vertical;
+      sea.press(key);
+      sea.advance(4400, 10);
+      assert.equal(sea.read().position, x);
+      assert.equal(sea.read().depth, y);
+      sea.window.keyup({key});
+      const reverse = vertical==="Up" ? "ArrowDown" : "ArrowUp";
+      sea.press(reverse);
+      sea.advance(1, 10);
+      assert.ok(Math.abs(sea.read().depth)<180);
+      sea.window.keyup({key:reverse});
+    }
+    sea.window.keyup({key:"Arrow"+horizontal});
+  }
+});
+
+test("the first fish brightens and fades smoothly on repeated approaches", () => {
+  const sea = swim();
+  for (let i=0;i<3;i++) {
+    for (const key of ["ArrowRight","ArrowLeft"]) {
+      sea.press(key);
+      let last = sea.read().glow;
+      for (let frame=0;frame<42;frame++) {
+        sea.advance(1,10);
+        const {glow} = sea.read();
+        assert.ok(Math.abs(glow-last)<.08);
+        last = glow;
+      }
+      assert.ok(key==="ArrowRight" ? last>.9 : last===0);
+      sea.window.keyup({key});
+      sea.advance(20,10);
+    }
+  }
+});
+
+test("still dives preserve pause, step by landmark and depth, and never run frames", () => {
+  const sea = swim();
+  sea.press(" ");
+  sea.motion.matches = true;
+  sea.motion.change();
+  const captions = new Set();
+  for (let i=0;i<12;i++) {
+    captions.add(sea.elements["[role=status]"].textContent);
+    sea.press("ArrowRight");
+    sea.press("ArrowRight",true);
+  }
+  assert.equal(captions.size,12);
+  sea.press("ArrowUp");
+  assert.equal(sea.read().depth,-180);
+  assert.ok(!sea.pending());
+  sea.motion.matches = false;
+  sea.motion.change();
+  assert.ok(sea.read().paused && !sea.pending());
+});
+
+test("underwater sound is independent, waits for input and stops on hide and exit", () => {
+  const storage = new Map([["wander.sound","on"]]);
+  const first = swim(false,storage);
+  const speaker = first.elements.input;
+  assert.equal(speaker.checked,false);
+  speaker.checked = true;
+  speaker.change();
+  assert.ok(!first.audio.paused);
+  const sea = swim(false,storage);
+  assert.ok(sea.elements.input.checked && sea.audio.paused);
+  sea.press("ArrowRight");
+  assert.ok(!sea.audio.paused);
+  sea.document.hidden = true;
+  sea.document.visibilitychange();
+  assert.ok(sea.audio.paused && !sea.pending());
+  sea.document.hidden = false;
+  sea.document.visibilitychange();
+  assert.ok(sea.audio.paused);
+  sea.press(" ");
+  assert.ok(!sea.audio.paused);
+  sea.window.pagehide();
+  assert.ok(sea.audio.paused && !sea.pending());
+  sea.elements.input.checked = false;
+  sea.elements.input.change();
+  assert.equal(swim(false,storage).elements.input.checked,false);
+  assert.equal(storage.get("wander.sound"),"on");
+});
+
+test("swimming remains available without storage or playback", async () => {
+  const sea = swim(false,null);
+  sea.audio.play = () => Promise.reject(new Error("blocked"));
+  sea.elements.input.checked = true;
+  sea.elements.input.change();
+  await new Promise(resolve=>setImmediate(resolve));
+  sea.press("ArrowDown");
+  sea.advance(10,10);
+  assert.ok(sea.read().depth>0);
+  assert.match(sea.elements["[role=status]"].textContent,/Underwater sounds unavailable/);
 });

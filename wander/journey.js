@@ -26,7 +26,8 @@ function isPaused() {
 function render() {
   buttons.forEach(button => {
     if (button.disabled !== isPaused()) button.disabled = isPaused();
-    button.classList.toggle("held", direction === Number(button.dataset.row));
+    const value = Number(button.dataset.row);
+    button.classList.toggle("held", route.held ? route.held(value) : direction === value);
   });
   route.render();
 }
@@ -60,6 +61,7 @@ function stop() {
   cancelAnimationFrame(frame);
   frame = undefined;
   speed = direction = 0;
+  route.stop?.();
 }
 
 function schedule() {
@@ -75,10 +77,10 @@ function animate(action = false) {
   render();
 }
 
-function move(value) {
+function move(value, source) {
   if (isPaused()) return;
-  if (!motion.matches) direction = value;
-  route.start(value);
+  if (!motion.matches && !route.held) direction = value;
+  route.start(value, source);
   animate();
 }
 
@@ -111,9 +113,10 @@ for (const button of buttons) {
   button.addEventListener("pointerdown", event => {
     if (event.button !== 0) return;
     button.setPointerCapture(event.pointerId);
-    move(value);
+    move(value, event.pointerId);
   });
-  button.addEventListener("lostpointercapture", () => {
+  button.addEventListener("lostpointercapture", event => {
+    route.release?.(event.pointerId);
     if (direction === value) direction = 0;
   });
   button.addEventListener("pointercancel", () => {
@@ -125,13 +128,15 @@ for (const button of buttons) {
   button.addEventListener("click", event => {
     if (!event.detail) {
       move(value);
-      if (!motion.matches) speed = value;
+      if (!motion.matches && !route.held) speed = value;
       direction = 0;
     }
   });
 }
 
 function arrow(event) {
+  if (route.held && event.key === "ArrowUp") return -2;
+  if (route.held && event.key === "ArrowDown") return 2;
   if (route.vertical) return event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
   return event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
 }
@@ -140,13 +145,14 @@ window.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (arrow(event)) {
     event.preventDefault();
-    if (!event.repeat) move(arrow(event));
+    if (!event.repeat) move(arrow(event), event.key);
   } else if (event.key === " " && !event.target.matches("button, input")) {
     event.preventDefault();
     if (!event.repeat) act();
   }
 });
 window.addEventListener("keyup", event => {
+  route.release?.(event.key);
   if (direction === arrow(event)) direction = 0;
 });
 

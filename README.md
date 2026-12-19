@@ -1,6 +1,6 @@
 # Zen Center
 
-A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds, cycle through autumn fields, watch the moon from a sleeper train or follow a folded boat downstream.
+A quiet place to take a short break. Breathe for a minute, blend twelve quiet sounds, draw flowing ribbons, row across a mountain lake, carry a lantern through a sleeping village, float above the clouds, cycle through autumn fields, watch the moon from a sleeper train, follow a folded boat downstream or swim through a kelp forest.
 
 From the repo root, start a local static server.
 
@@ -77,3 +77,13 @@ Space or **Pause** holds the scene and silences the river. Choose **Resume** aft
 With reduced motion, use ← or → to step through twelve captioned still views. Space or **Next view** moves downstream one bend at a time.
 
 For a browser check, open the direct link, Switch off and the illustrated chooser. Let the boat drift for a circuit, then hold each direction past the rocks and through the join. Try reversing, cancelling a touch, rotating the phone and switching tabs during a drop. Check both saved sound settings, pause and reset, then step through the still views in both directions.
+
+### [Beneath](http://localhost:8765/wander/beneath/)
+
+Hold → to swim from the kelp forest through coral and shoals to a luminous cave. The trip takes about five minutes. Use ← to return and ↑ or ↓ to change depth. Hold two arrows on the keyboard or touch pad to swim diagonally. Release to drift to a stop. Nearby fish, turtles and rays light up as you approach.
+
+Space or **Pause** freezes the water and silences the underwater sounds. Choose **Resume** after leaving the tab. **Start again** returns to the kelp and preserves a pause. The speaker remembers a separate sound choice. Reloading stays quiet until you interact.
+
+With reduced motion, ← and → step through twelve captioned views. Use ↑ and ↓ to explore three depths. Space or **Next view** continues from the cave to the first view.
+
+For a browser check, load the direct link and both choosers. Compare straight and diagonal speed, slide along each edge, reverse at each corner and pass the same fish several times. Try two fingers, cancel a touch and rotate the phone. Check pause, tab changes, both saved sound settings, and switching reduced motion on and off while paused.

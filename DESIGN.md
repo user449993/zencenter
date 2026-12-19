@@ -38,6 +38,10 @@ A Little Paper Boat uses original canvas paths in `wander/a-little-paper-boat/st
 
 Project the boat, stones, drops and banks along the same stream. Start the sideways drift around each rock before the bow reaches it. Keep the steering offset through the loop. Reduced motion replaces the current with twelve described bends and turns Pause into Next view.
 
+Beneath uses original canvas paths in `wander/beneath/sea.js`. An apricot jellyfish pulses beneath shafts of light. Its fine trailing filaments bend with each stroke. Layer distant shoals behind the kelp, vermilion fans along the reef and pale hanging lights in the cave. The chooser print in `wander/journeys/beneath.webp` is a crop of the opening canvas.
+
+Keep the jellyfish between the title and controls at every depth. Limit the combined speed of both axes. Ease into each boundary while allowing movement along it. Distance from the jellyfish controls the glow of fish, rays and turtles. Keep the four touch arrows together and leave room for captions between the controls on short landscape screens. Reduced motion steps between twelve views at three depths and replaces Pause with Next view.
+
 ## Sound control
 
 Use the speaker toggle in `wander/index.html` and `wander/lake.css` for optional sound. Place it beside the secondary controls. Show a speaker with a cross when off and sound waves when enabled. The icon reflects the visitor’s choice even while playback is paused. Use a native checkbox with an accessible name describing the sound, a tooltip, visible keyboard focus and a touch target of at least 44 × 44 CSS pixels. Follow [Sound preferences](PRODUCT.md#sound-preferences) for playback and storage.
@@ -55,6 +59,8 @@ Autumn Ride synthesizes its own audio locally in `wander/autumn-ride/ride.js` us
 Night Crossing pairs Listen’s CC0 Light Rain (`listen/audio/rain-light.mp3`, soundrecorder7) and Soft wind (`listen/audio/wind.mp3`, Nox_Sound) with an original twelve-second loop in `wander/night-crossing/wheels.mp3`. The wheel track combines low-pass filtered noise with pairs of short, softened sine tones at about 71, 124 and 212 Hz. It contains no external samples. The sash blends all three levels. Tunnels soften the rain and wind, and the wheel level rises with speed.
 
 A Little Paper Boat reuses Listen’s local River loop (`listen/audio/river.mp3`, bruno.auzet, [Freesound 730154](https://freesound.org/people/bruno.auzet/sounds/730154/), CC0). Its volume rises gently near the three drops. The boat has its own sound preference, independent of Still Waters.
+
+Beneath uses an original 24-second loop in `wander/beneath/water.mp3`. Filtered noise swells beneath two slow tones centred on 80 and 120 Hz. Short rising sine tones make the bubbles. The loop contains no recordings or external samples.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
