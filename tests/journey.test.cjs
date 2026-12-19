@@ -27,6 +27,7 @@ function journey(still = false, storage = new Map(), sceneFile = "lake.js") {
     "lake.js": "position, distance, speed, line",
     "the-last-lantern/village.js": "position, speed, target: target(), lit: [...lit]",
     "above-the-clouds/sky.js": "position, speed, altitude",
+    "a-little-paper-boat/stream.js": "position, speed, lateral: arguments[0], dip: arguments[1], paused",
     "night-crossing/train.js": "position, setting, cruise, sash, openWindow, paused",
     "autumn-ride/ride.js": "position, speed, wheel, ring",
   }[sceneFile];
@@ -650,4 +651,181 @@ test("train sound is independent, persists on and off, and recovers from blocked
   blocked.elements.input.checked = true;
   blocked.elements.input.change();
   assert.ok(blocked.tracks.every(track=>!track.paused));
+});
+
+test("a reduced-motion change between frames stops the train before the next update", () => {
+  const trip = train();
+  trip.press("ArrowRight");
+  trip.advance(4,10);
+  const position = trip.read().position;
+  trip.motion.matches = true;
+  trip.advance(1,10);
+  assert.equal(trip.read().position,position);
+  assert.equal(trip.pending(),false);
+  assert.match(trip.elements["#help"].textContent,/change view/);
+  trip.press("ArrowRight");
+  assert.equal(trip.read().position,750);
+});
+
+test("still views remain usable without losing a pause or resuming sound on return", () => {
+  for (const leave of ["pause","hide"]) {
+    const trip = train(false,new Map([["wander.train.sound","on"]]));
+    if (leave === "pause") trip.elements["#pause"].click();
+    trip.motion.matches = true;
+    trip.motion.change();
+    trip.press("ArrowLeft");
+    assert.equal(trip.read().position,8250);
+    assert.equal(trip.elements["#action"].disabled,false);
+    trip.press(" ");
+    assert.equal(trip.read().sash,1);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+    if (leave === "hide") {
+      trip.document.hidden = true;
+      trip.document.visibilitychange();
+    }
+    trip.motion.matches = false;
+    trip.motion.change();
+    trip.document.hidden = false;
+    trip.document.visibilitychange();
+    assert.equal(trip.pending(),false);
+    assert.equal(trip.elements["#pause"].textContent,"Resume");
+    assert.ok(trip.tracks.every(track=>track.paused));
+    trip.elements["#pause"].click();
+    assert.equal(trip.pending(),true);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+  }
+});
+
+function boat(still = false, storage) {
+  return journey(still, storage, "a-little-paper-boat/stream.js");
+}
+
+test("the current carries a silent paper boat through three drops in five minutes", () => {
+  for (const fps of [10,30]) {
+    const trip = boat(false,new Map([["wander.paper-boat.sound","on"]]));
+    let drops = 0;
+    let falling = false;
+    const quiet = trip.audio.volume;
+    for (let i=0;i<300*fps;i++) {
+      trip.advance(1,fps);
+      const {dip,lateral} = trip.read();
+      if (dip>.5 && !falling) drops++;
+      falling = dip>.5;
+      if (falling) assert.ok(trip.audio.volume>quiet);
+      assert.equal(lateral,0);
+    }
+    assert.equal(drops,3);
+    trip.advance(1,fps);
+    assert.ok(Math.abs(trip.read().position-36/fps)<1e-6);
+    assert.equal(trip.audio.paused,true);
+  }
+});
+
+test("sustained steering eases around rocks on both banks and stays continuous across the seam", () => {
+  for (const side of [-1,1]) {
+    const trip = boat();
+    const key = side<0 ? "ArrowLeft" : "ArrowRight";
+    trip.press(key);
+    trip.advance(60,10);
+    let last = trip.read().lateral;
+    let deflections = 0;
+    for (let i=60;i<=3000;i++) {
+      trip.advance(1,10);
+      const x = trip.read().lateral;
+      assert.ok(x*side>0 && x*side<=.56);
+      assert.ok(Math.abs(x-last)<.04);
+      if (x*side<.3 && last*side>=.3) deflections++;
+      last = x;
+    }
+    assert.ok(deflections>=12);
+    assert.ok(last*side>.55);
+    trip.press(side<0 ? "ArrowRight" : "ArrowLeft");
+    trip.advance(2,10);
+    assert.ok(trip.read().speed*side>0);
+    trip.advance(35,10);
+    assert.ok(trip.read().lateral*side<0);
+  }
+});
+
+test("paper boat pause, reset and leaving clear steering and silence the river until Resume", () => {
+  const trip = boat();
+  trip.elements.input.checked = true;
+  trip.elements.input.change();
+  for (const stop of [()=>trip.press(" "),trip.window.blur,trip.window.pagehide,
+    ()=>{ trip.document.hidden = true; trip.document.visibilitychange(); }]) {
+    trip.press("ArrowRight");
+    trip.advance(10,10);
+    assert.equal(trip.audio.paused,false);
+    stop();
+    const frozen = trip.read();
+    assert.equal(frozen.speed,0);
+    trip.document.hidden = false;
+    trip.press("ArrowLeft");
+    trip.advance(20,10);
+    assert.deepEqual(trip.read(),frozen);
+    assert.equal(trip.audio.paused,true);
+    trip.elements["#reset"].click();
+    assert.equal(trip.read().lateral,0);
+    assert.equal(trip.pending(),false);
+    trip.elements["#action"].click();
+    trip.advance(1,10);
+    assert.equal(trip.read().lateral,0);
+  }
+});
+
+test("paper boat still views wrap both ways without frames or key repeats", () => {
+  const trip = boat(true);
+  const captions = new Set();
+  for (let i=0;i<12;i++) {
+    trip.press("ArrowLeft");
+    trip.press("ArrowLeft",true);
+    captions.add(trip.elements["[role=status]"].textContent);
+  }
+  assert.equal(captions.size,12);
+  assert.equal(trip.read().position,0);
+  trip.press("ArrowRight");
+  trip.press(" ");
+  assert.equal(trip.read().position,1800);
+  assert.equal(trip.pending(),false);
+});
+
+test("river sound is independent, persists both ways and fails quietly without storage", async () => {
+  const storage = new Map([["wander.sound","on"]]);
+  const first = boat(false,storage);
+  assert.equal(first.elements.input.checked,false);
+  first.elements.input.checked = true;
+  first.elements.input.change();
+  const next = boat(false,storage);
+  assert.equal(next.audio.paused,true);
+  next.press("ArrowLeft");
+  assert.equal(next.audio.paused,false);
+  next.elements.input.checked = false;
+  next.elements.input.change();
+  assert.equal(boat(false,storage).elements.input.checked,false);
+  assert.equal(storage.get("wander.sound"),"on");
+  const blocked = boat(false,null);
+  blocked.audio.play = () => Promise.reject(new Error("blocked"));
+  blocked.elements.input.checked = true;
+  blocked.elements.input.change();
+  await new Promise(resolve=>setImmediate(resolve));
+  blocked.advance(1,10);
+  assert.match(blocked.elements["[role=status]"].textContent,/unavailable/);
+  assert.ok(blocked.read().position>0);
+});
+
+test("releasing the arrow brakes steering while the current continues at the same rate", () => {
+  for (const fps of [30,60,144]) {
+    const trip = boat();
+    trip.press("ArrowRight");
+    trip.advance(fps, fps);
+    const released = trip.read().lateral;
+    trip.window.keyup({key:"ArrowRight"});
+    trip.advance(fps, fps);
+    const settled = trip.read().lateral;
+    assert.ok(settled>released);
+    assert.equal(trip.read().speed,0);
+    trip.advance(fps, fps);
+    assert.equal(trip.read().lateral,settled);
+    assert.ok(Math.abs(trip.read().position-108)<1e-6);
+  }
 });

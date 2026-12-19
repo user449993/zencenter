@@ -32,7 +32,11 @@ Signed road distance turns the wheels and drives the pedals at half the wheel ra
 
 Night Crossing frames the moonlit bay with fixed pine-green curtains, brass ties, a cup and a book on the sleeper carriage sill. The original canvas in `wander/night-crossing/train.js` supplies the crop in `wander/journeys/train.webp`. Ridges, distant roofs, lanterns and trackside signals pass at different rates. Broken bands of reflected light follow the shore. Both tunnels fade gradually into lamplit brickwork.
 
-The sash lifts the rain-speckled glass. Sliding drops meet smaller beads and continue down the pane together. Keep the window button between the speed arrows and give Pause its own place beside the speaker. Pause freezes the sash as well as the landscape. In reduced motion the arrows step between views, the sash changes instantly and Pause disappears.
+The sash lifts the rain-speckled glass. Sliding drops meet smaller beads and continue down the pane together. Keep the window button between the speed arrows and give Pause its own place beside the speaker. Pause freezes the sash as well as the landscape. In reduced motion the arrows step between views, the sash changes instantly and Pause disappears. Keep the still controls available during a pause. On short screens, scale the carriage to leave room below the sill for two lines of caption.
+
+A Little Paper Boat uses original canvas paths in `wander/a-little-paper-boat/stream.js`. An ivory folded hull with a vermilion seal stands out against jade water. Layer hazy ridges and sunlit trees behind the banks, submerged pebbles beneath the wake and flowering branches above the stream. The chooser print in `wander/journeys/paper-boat.webp` is a crop of the opening canvas.
+
+Project the boat, stones, drops and banks along the same stream. Start the sideways drift around each rock before the bow reaches it. Keep the steering offset through the loop. Reduced motion replaces the current with twelve described bends and turns Pause into Next view.
 
 ## Sound control
 
@@ -49,6 +53,8 @@ Above the Clouds reuses Listen’s local Soft wind loop (`listen/audio/wind.mp3`
 Autumn Ride synthesizes its own audio locally in `wander/autumn-ride/ride.js` using Web Audio. Two low-pass filters soften the rolling sound of tyres on gravel. A short fade at each end keeps the loop quiet at the join. Short decaying pairs of low sine tones give the wooden boards a soft, hollow knock. Speed controls level and the rate of the knocks, with a crossfade at each bridge end. Both loops stop at rest. Two closely spaced tones and a higher partial form a single bell strike. These sounds use no recordings or external samples.
 
 Night Crossing pairs Listen’s CC0 Light Rain (`listen/audio/rain-light.mp3`, soundrecorder7) and Soft wind (`listen/audio/wind.mp3`, Nox_Sound) with an original twelve-second loop in `wander/night-crossing/wheels.mp3`. The wheel track combines low-pass filtered noise with pairs of short, softened sine tones at about 71, 124 and 212 Hz. It contains no external samples. The sash blends all three levels. Tunnels soften the rain and wind, and the wheel level rises with speed.
+
+A Little Paper Boat reuses Listen’s local River loop (`listen/audio/river.mp3`, bruno.auzet, [Freesound 730154](https://freesound.org/people/bruno.auzet/sounds/730154/), CC0). Its volume rises gently near the three drops. The boat has its own sound preference, independent of Still Waters.
 
 Listen serves twelve local MP3 loops adapted from Freesound and OpenGameArt recordings released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 

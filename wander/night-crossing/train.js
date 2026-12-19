@@ -82,7 +82,7 @@ const route = {
     if (this.pauseButton.textContent !== label) this.pauseButton.textContent = label;
     const action = openWindow ? "Close window" : "Open window";
     if (actionButton.textContent !== action) actionButton.textContent = action;
-    if (actionButton.disabled !== paused) actionButton.disabled = paused;
+    if (actionButton.disabled !== isPaused()) actionButton.disabled = isPaused();
     buttons.forEach(button => {
       const previous = Number(button.dataset.row)<0;
       const name = motion.matches ? previous ? "Previous view" : "Next view" : previous ? "Slower" : "Faster";
