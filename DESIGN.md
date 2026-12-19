@@ -32,7 +32,7 @@ Signed road distance turns the wheels and drives the pedals at half the wheel ra
 
 Night Crossing frames the moonlit bay with fixed pine-green curtains, brass ties, a cup and a book on the sleeper carriage sill. The original canvas in `wander/night-crossing/train.js` supplies the crop in `wander/journeys/train.webp`. Ridges, distant roofs, lanterns and trackside signals pass at different rates. Broken bands of reflected light follow the shore. Both tunnels fade gradually into lamplit brickwork.
 
-The sash lifts the rain-speckled glass. Sliding drops meet smaller beads and continue down the pane together. Keep the window button between the speed arrows and give Pause its own place beside the speaker. Pause freezes the sash as well as the landscape. In reduced motion the arrows step between views, the sash changes instantly and Pause disappears.
+The sash lifts the rain-speckled glass. Sliding drops meet smaller beads and continue down the pane together. Keep the window button between the speed arrows and give Pause its own place beside the speaker. Pause freezes the sash as well as the landscape. In reduced motion the arrows step between views, the sash changes instantly and Pause disappears. Keep the still controls available during a pause. On short screens, scale the carriage to leave room below the sill for two lines of caption.
 
 ## Sound control
 

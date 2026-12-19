@@ -651,3 +651,46 @@ test("train sound is independent, persists on and off, and recovers from blocked
   blocked.elements.input.change();
   assert.ok(blocked.tracks.every(track=>!track.paused));
 });
+
+test("a reduced-motion change between frames stops the train before the next update", () => {
+  const trip = train();
+  trip.press("ArrowRight");
+  trip.advance(4,10);
+  const position = trip.read().position;
+  trip.motion.matches = true;
+  trip.advance(1,10);
+  assert.equal(trip.read().position,position);
+  assert.equal(trip.pending(),false);
+  assert.match(trip.elements["#help"].textContent,/change view/);
+  trip.press("ArrowRight");
+  assert.equal(trip.read().position,750);
+});
+
+test("still views remain usable without losing a pause or resuming sound on return", () => {
+  for (const leave of ["pause","hide"]) {
+    const trip = train(false,new Map([["wander.train.sound","on"]]));
+    if (leave === "pause") trip.elements["#pause"].click();
+    trip.motion.matches = true;
+    trip.motion.change();
+    trip.press("ArrowLeft");
+    assert.equal(trip.read().position,8250);
+    assert.equal(trip.elements["#action"].disabled,false);
+    trip.press(" ");
+    assert.equal(trip.read().sash,1);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+    if (leave === "hide") {
+      trip.document.hidden = true;
+      trip.document.visibilitychange();
+    }
+    trip.motion.matches = false;
+    trip.motion.change();
+    trip.document.hidden = false;
+    trip.document.visibilitychange();
+    assert.equal(trip.pending(),false);
+    assert.equal(trip.elements["#pause"].textContent,"Resume");
+    assert.ok(trip.tracks.every(track=>track.paused));
+    trip.elements["#pause"].click();
+    assert.equal(trip.pending(),true);
+    assert.ok(trip.tracks.every(track=>!track.paused));
+  }
+});

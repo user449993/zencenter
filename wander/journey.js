@@ -18,15 +18,21 @@ function describe(caption) {
   if (description.textContent !== caption) description.textContent = caption;
 }
 
+// Still views stay interactive even when automatic travel needs an explicit Resume.
+function isPaused() {
+  return paused && !motion.matches;
+}
+
 function render() {
   buttons.forEach(button => {
-    if (button.disabled !== paused) button.disabled = paused;
+    if (button.disabled !== isPaused()) button.disabled = isPaused();
     button.classList.toggle("held", direction === Number(button.dataset.row));
   });
   route.render();
 }
 
 function tick(now) {
+  if (motion.matches) return instructions();
   const dt = Math.max(0, Math.min(.1, (now - last) / 1000));
   last = now;
   // Split reversals at rest so both strokes count towards sunset.
@@ -70,7 +76,7 @@ function animate(action = false) {
 }
 
 function move(value) {
-  if (paused) return;
+  if (isPaused()) return;
   if (!motion.matches) direction = value;
   route.start(value);
   animate();
@@ -86,7 +92,7 @@ route.pauseButton?.addEventListener("click", togglePause);
 
 function act() {
   if (route.automatic && !route.pauseButton && !motion.matches) return togglePause();
-  if (paused) return;
+  if (isPaused()) return;
   route.action();
   animate(true);
 }
@@ -170,7 +176,7 @@ sound.addEventListener("change", () => {
 });
 
 async function playSound(action = false) {
-  if (paused || !sound.checked || soundFailed) return;
+  if (isPaused() || !sound.checked || soundFailed) return;
   try {
     if (route.play) return await route.play(action);
     if (!tracks[0].paused) return;
@@ -185,7 +191,7 @@ async function playSound(action = false) {
 }
 
 function pause() {
-  if (route.automatic && !motion.matches) paused = true;
+  if (route.automatic) paused = true;
   stop();
   route.settle?.();
   silence();
@@ -199,8 +205,8 @@ document.addEventListener("visibilitychange", () => {
 
 function instructions() {
   stop();
-  route.silence?.();
-  if (motion.matches) paused = false;
+  if (isPaused()) silence();
+  else route.silence?.();
   if (route.automatic) schedule();
   document.querySelector("#help").textContent = motion.matches ? route.stillHelp : route.help;
   render();

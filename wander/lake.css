@@ -131,3 +131,13 @@ h1 { font-size: clamp(2.6rem, min(8vw, 9svh), 6rem); }
 @media (max-width: 39rem) and (orientation: landscape) {
   .night.train #action { font-size: .85rem; width: 7.5rem; }
 }
+
+/* The sill ends 73% down the print. Keep it above two lines of caption. */
+.train { background: #081c2b; }
+.train canvas { max-height: calc((100% - 11rem) / .74); }
+@media (max-height: 33rem) and (orientation: landscape) {
+  .train canvas { max-height: calc((100% - 7rem) / .74); }
+}
+@media (max-height: 33rem) and (max-width: 33rem) and (orientation: landscape) {
+  .train canvas { max-height: calc((100% - 8rem) / .74); }
+}
